@@ -1414,6 +1414,15 @@
       "approved_by": "charlie",
       "approved_at": "2026-11-25T10:44:10+08:00",
       "note": "2026-11-25 選題台 R1，適用 Charlie 授權佇列題雙席通過直接上線。Claude Opus 與 Agy Argon Low 差異查核結案，FIA 正式賽果與 F1 歷年官方結果逐站對照。證據：CoWork/Charlie/2026-11-25/topic-desk/racing。外部來源歷史專題，非純 Jolpica 戰報。"
+    },
+    {
+      "slug": "f1-single-season-wins",
+      "article_sha256": "d80d2679df16a7d3448091ce7b6bf358762d57ab8614e851389b58820be59928",
+      "facts_sha256": null,
+      "check_report_sha256": null,
+      "approved_by": "charlie",
+      "approved_at": "2026-11-30T10:40:46+08:00",
+      "note": "2026-11-30 選題台 R1。依 Charlie 11/22 七站雙席查核後自動上線授權代登。Claude Opus、Agy Argon Low 完稿查核，FIA 最終分類與 F1 官網逐年賽果覆核。證據在 CoWork/Charlie/2026-11-30/topic-desk/racing。"
     }
   ]
 }
