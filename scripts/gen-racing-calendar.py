@@ -27,7 +27,10 @@ CAL_CSS = """
 .cal-card { border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px;
   display:grid; grid-template-columns: 52px 1fr auto; gap: 4px 14px; align-items:center;
   background: var(--surface); }
-.cal-card.done { opacity: 0.78; }
+.cal-card { scroll-margin-top:92px; }
+.cal-card:target { outline:2px solid var(--fg-soft); outline-offset:2px; }
+.cal-jump { display:inline-flex; align-items:center; min-height:44px; color:var(--fg); font-weight:700; text-underline-offset:4px; }
+.cal-next .cal-jump:hover { color:var(--fg-soft); }
 .cal-card.next { border-color: var(--accent-line); box-shadow: 0 0 0 1px var(--accent-line); background: var(--accent-soft); }
 .cal-rnd { font-family:var(--font-mono); font-size:12px; color:var(--dim); text-align:center; }
 .cal-rnd b { display:block; font-size:20px; color:var(--accent); font-style:italic; }
@@ -38,6 +41,11 @@ CAL_CSS = """
 .cal-race b { color:var(--accent); font-size:15px; }
 .cal-race .d { color:var(--dim); font-size:11.5px; display:block; }
 .cal-sessions { grid-column: 2 / 4; color:var(--dim); font-size:12px; line-height:1.8; border-top:1px dashed var(--line); padding-top:6px; margin-top:4px; }
+.cal-card:not(.done) .cal-sessions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:6px 12px; }
+.cal-session { display:inline-block; }
+.cal-session + .cal-session { margin-left:12px; }
+.cal-card:not(.done) .cal-session { margin:0; }
+.cal-card:not(.done) .cal-session b { display:block; }
 .cal-sessions b { color:var(--fg-soft); font-weight:600; }
 .badge { display:inline-block; font-size:10.5px; font-family:var(--font-mono); letter-spacing:1px;
   border:1px solid var(--accent-line); color:var(--accent); border-radius:4px; padding:1px 6px; margin-left:8px; vertical-align:2px; }
@@ -216,6 +224,7 @@ def next_race_html(race):
             f'<div class="nm">Rd{rnd} {name_html}{sprint}</div>'
             f'<div class="when">正賽 · 台北時間 <b>{rc.taipei_disp(race["date"], race.get("time"))}</b></div>'
             '<div class="cd" aria-live="polite"></div>'
+            f'<a class="cal-jump" href="#round-{rnd}">查看本站各場次 ↓</a>'
             '</div>'
             f'<script>{NEXT_JS}</script>')
 
@@ -227,8 +236,8 @@ def session_line(race):
                     ("Sprint", "衝刺賽"), ("Qualifying", "排位賽")):
         s = race.get(key)
         if s:
-            parts.append(f'<b>{zh}</b> {rc.taipei_disp(s.get("date"), s.get("time"))}')
-    return "　·　".join(parts)
+            parts.append(f'<span class="cal-session"><b>{zh}</b> {rc.taipei_disp(s.get("date"), s.get("time"))}</span>')
+    return " ".join(parts)
 
 
 def build_cards(races, results_by_round, today):
@@ -260,7 +269,7 @@ def build_cards(races, results_by_round, today):
         name_zh = html_lib.escape(rc.race_zh(race["raceName"]))
         name_html = name_zh if name_zh == name_en else f'{name_zh}<span class="en">{name_en}</span>'
         cards.append(
-            f'<div class="cal-card{cls}">'
+            f'<div class="cal-card{cls}" id="round-{rnd}" tabindex="-1">'
             f'<div class="cal-rnd">Rd<b>{rnd}</b></div>'
             f'<div><div class="cal-name">{name_html}{badge}</div>'
             f'<div class="cal-circuit">{rc.circuit_pair(cid, race["Circuit"]["circuitName"])} · '

@@ -136,32 +136,70 @@ def article_sha256(path: pathlib.Path) -> str:
 # 匯入以維持向後相容（其他程式若曾 import build_articles.ARTICLE_CSS 仍能取到同一份）。
 ARTICLE_CSS = rc.ARTICLE_CSS
 
-INDEX_CSS = """
-.rc-hero { padding: 6px 0 26px; }
-.rc-hero h1 { font-family: var(--font-display); font-size: clamp(30px,5.4vw,50px); line-height: 1.16;
-  margin-bottom: 14px; font-style: italic; }
-.rc-hero p { color: var(--fg-soft); max-width: 640px; font-size: 15.5px; }
-.dash-asof { margin-top: 14px; color: var(--dim); font-size: 12.5px; font-family: var(--font-mono); }
-.dash-asof b { color: var(--accent); }
-.rc-sec { display:flex; align-items:baseline; gap: 14px; margin: 36px 0 14px; }
-.rc-sec h2 { font-family: var(--font-display); font-size: 21px; font-style: italic; }
-.rc-sec .ln { flex:1; height:1px; background: var(--line); }
-.rc-sec .tg { color: var(--dim); font-size: 12px; font-family: var(--font-mono); letter-spacing: 1px; }
-.next-race { border:1px solid var(--accent-line); border-radius: var(--radius); background: var(--accent-soft);
-  padding: 18px 20px; display:flex; gap: 18px; align-items:center; flex-wrap:wrap; }
-.next-race .big { font-size: 19px; font-weight: 800; }
-.next-race .big .en { color: var(--dim); font-weight: 500; font-size: 13px; margin-left: 8px; }
-.next-race .when { margin-left:auto; text-align:right; font-family: var(--font-mono); }
-.next-race .when b { color: var(--accent); font-size: 17px; }
-.next-race .when span { display:block; color: var(--dim); font-size: 11.5px; }
-.next-race .next-sub { flex-basis:100%; color: var(--accent); font-size: 13px; font-weight: 700; text-decoration:none;
-  border-top: 1px dashed var(--accent-line); padding-top: 10px; }
-.next-race .next-sub:hover, .next-race .next-sub:focus-visible { text-decoration: underline; }
+HOME_CSS = """
+.race-week { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch;
+  border-block:1px solid var(--line-2); }
+.rc-hero { padding:clamp(18px,3vw,38px) 18px clamp(18px,3vw,38px) 0; align-self:center; }
+.rc-hero:only-child { grid-column:1/-1; }
+.rc-hero h1 { font-family:var(--font-display); font-size:clamp(32px,4.6vw,58px); line-height:1.12;
+  letter-spacing:-.045em; font-weight:900; }
+.rc-hero .season { display:block; margin-bottom:12px; color:var(--dim); font:700 13px var(--font-mono); }
+.rc-hero .hero-links { display:flex; flex-wrap:wrap; gap:0 16px; margin-top:12px; }
+.hero-links a, .race-actions a { display:inline-flex; align-items:center; min-height:44px;
+  font-weight:700; font-size:14px; text-underline-offset:5px; }
+.hero-links a { color:var(--fg); }
+.dash-asof { color:var(--dim); font-size:12px; margin-top:8px; }
+.next-race { position:relative; overflow:hidden; isolation:isolate; padding:clamp(20px,3vw,32px);
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  background:var(--ink); color:white; border-left:5px solid var(--accent); }
+.next-race::before { content:""; position:absolute; z-index:-1; inset:0 0 0 58%; pointer-events:none;
+  background:repeating-linear-gradient(117deg,transparent 0 18px,rgba(255,255,255,.065) 18px 20px); }
+.next-race .round { display:block; color:#e1dede; font:700 13px var(--font-mono); letter-spacing:.07em; }
+.next-race h2 { margin:6px 0 0; font-size:clamp(24px,3vw,34px); line-height:1.25; overflow-wrap:anywhere; }
+.next-race .en, .next-race .when span { color:#e1dede; font-size:13px; }
+.next-race .when { margin:12px 0; display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; }
+.next-race .when b { font:700 clamp(20px,2.4vw,28px) var(--font-mono); font-variant-numeric:tabular-nums; }
+.race-actions { border-top:1px solid #ffffff38; width:100%; display:flex; flex-wrap:wrap; gap:0 18px; }
+.race-actions a { color:white; }
+.race-actions a:focus-visible { outline:2px solid white; outline-offset:2px; }
+.race-dashboard { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:0 30px; }
+.race-dashboard .rc-sec .tg { flex:none; letter-spacing:0; }
+.podium-round { font-size:14px; font-weight:700; color:var(--fg-soft); margin:0 0 10px; }
+.race-dashboard .podium-grid { grid-template-columns:1fr; }
+.race-dashboard .podium-card { display:grid; grid-template-columns:36px 1fr; gap:0 8px;
+  align-items:baseline; padding:10px 14px; border-radius:4px; }
+.podium-card .pos { grid-row:span 2; align-self:center; }
+.race-dashboard .podium-card .pos { font-size:18px; }
+@media (max-width:760px) {
+  .race-week, .race-dashboard { grid-template-columns:minmax(0,1fr); }
+  .rc-hero { padding:16px 0 12px; }
+  .rc-hero h1 { font-size:clamp(25px,6vw,36px); letter-spacing:-.04em; }
+  .rc-hero h1 br { display:none; }
+  .rc-hero .season { margin-bottom:6px; }
+  .rc-hero .hero-links { margin:0; }
+  .dash-asof { margin-top:0; }
+  .next-race { padding:16px 20px 4px; }
+}
 .podium-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 .podium-card { border:1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--surface); }
 .podium-card .pos { font-family: var(--font-mono); font-size: 12px; color: var(--accent); font-style: italic; font-weight: 700; }
 .podium-card .who { font-weight: 800; font-size: 16px; margin: 4px 0 2px; }
 .podium-card .team { color: var(--dim); font-size: 12.5px; }
+"""
+
+FILTER_CSS = """
+.article-filter { margin:0 0 20px; }
+.article-filter label { display:block; font-weight:700; margin-bottom:6px; }
+.article-filter input { width:min(100%,32rem); font:inherit; padding:10px 14px; color:var(--fg);
+  border:1px solid var(--line-2); border-radius:6px; background:var(--surface); }
+.article-filter output { display:block; margin-top:6px; color:var(--dim); font-size:14px; }
+"""
+
+INDEX_CSS = """
+.rc-sec { display:flex; align-items:baseline; gap: 14px; margin: 36px 0 14px; }
+.rc-sec h2 { font-family: var(--font-display); font-size: 21px; font-style: italic; }
+.rc-sec .ln { flex:1; height:1px; background: var(--line); }
+.rc-sec .tg { color: var(--dim); font-size: 12px; font-family: var(--font-mono); letter-spacing: 1px; }
 .tiles { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .tile { display:flex; gap: 12px; align-items:center; border:1px solid var(--line); border-radius: 12px;
   padding: 14px 16px; text-decoration:none; color: var(--fg); background: var(--surface); transition: border-color .15s; }
@@ -170,7 +208,7 @@ INDEX_CSS = """
 .tile .tt { display:block; font-weight: 800; font-size: 14.5px; }
 .tile .ds { display:block; color: var(--dim); font-size: 12px; }
 .tile .go { margin-left:auto; color: var(--accent); }
-.idx-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.idx-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
 .idx-card { border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; background: var(--surface);
   text-decoration:none; color: var(--fg); display:block; transition: border-color .15s, transform .15s; }
 .idx-card:hover { border-color: var(--accent-line); transform: translateY(-2px); }
@@ -180,7 +218,9 @@ INDEX_CSS = """
   text-transform: uppercase; }
 .idx-card h3 { font-size: 16px; line-height: 1.45; margin: 6px 0 8px; }
 .idx-card p { color: var(--dim); font-size: 13px; line-height: 1.7; }
-.idx-card .dt { color: var(--faint); font-size: 11.5px; font-family: var(--font-mono); margin-top: 8px; }
+.idx-card .dt { color: var(--dim); font-size: 11.5px; font-family: var(--font-mono); margin-top: 8px; }
+.idx-card[hidden] { display:none; }
+@media (prefers-reduced-motion:reduce) { .idx-card:hover { transform:none; } }
 .idx-h1 { font-family: var(--font-display); font-size: clamp(26px,4.6vw,38px); margin-bottom: 8px; font-style: italic; }
 .idx-intro { color: var(--dim); font-size: 14px; margin-bottom: 26px; }
 .rc-faq { display:grid; gap: 10px; }
@@ -412,12 +452,16 @@ def render_article(meta, body_html, slug, excerpt, faq, prev_nav=None, next_nav=
 {rc.ga_snippet()}
 <link rel="stylesheet" href="{rc.shared_css_href()}">
 {rc.THEME_PRELOAD_JS}
-<style>{ads.AD_CSS}</style>
+<style>{ads.AD_CSS}
+.art-kicker a {{ color:var(--fg-soft); text-underline-offset:4px; }}
+.art-kicker span {{ margin-inline:8px; color:var(--dim); }}
+.prose > :is(p,h2,h3,ul,ol,blockquote), .art-lede {{ max-width:46rem; }}
+</style>
 </head>
 <body>
 <div class="container">{rc.site_header_html('articles')}
   <main>
-  <div class="art-kicker">{_kicker(meta)}</div>
+  <div class="art-kicker"><a href="/articles/">文章</a><span aria-hidden="true">/</span>{_kicker(meta)}</div>
   <h1 class="art-h1">{html_lib.escape(title)}</h1>
   <div class="art-meta"><span>{_date_disp(meta.get('date',''))}</span><span>{SITE['org_name']}</span></div>
   {status_html}
@@ -494,10 +538,14 @@ def _next_race_chip(season=rc.SEASON, today=None):
         if rnd not in results and d >= today:
             when = rc.taipei_disp(race["date"], race.get("time"))
             sprint = "（衝刺賽週末）" if "Sprint" in race else ""
-            return (f'<div class="next-race"><div class="big">下一站　Rd{rnd} {rc.race_zh(race["raceName"])}{sprint}'
-                    f'<span class="en">{html_lib.escape(race["raceName"])}</span></div>'
+            name = html_lib.escape(rc.race_zh(race["raceName"]))
+            original = html_lib.escape(race["raceName"])
+            english = f'<div class="en">{original}</div>' if name != original else ""
+            return (f'<div class="next-race"><span class="round">下一站 · ROUND {rnd:02d}{sprint}</span>'
+                    f'<h2>{name}</h2>{english}'
                     f'<div class="when"><span>正賽 · 台北時間</span><b>{when}</b></div>'
-                    '<a class="next-sub" href="/calendar/#subscribe">全季賽程加進手機行事曆 →</a></div>')
+                    f'<div class="race-actions"><a href="/calendar/#round-{rnd}">看本站場次 →</a>'
+                    '<a class="next-sub" href="/calendar/#subscribe">訂閱全季賽程</a></div></div>')
     return ""
 
 
@@ -517,9 +565,10 @@ def _latest_podium(season=rc.SEASON):
                   f'<div class="who">{rc.entity_link(rc.driver_pair(res["Driver"]), "drivers", res["Driver"].get("driverId", ""))}</div>'
                   f'<div class="team">{rc.entity_link(rc.team_pair(res["Constructor"]["name"]), "constructors", res["Constructor"].get("constructorId", ""))}</div></div>')
     name = rc.race_zh((race or sprint)["raceName"])
-    return (f'<div class="rc-sec"><h2>最新賽果 · 第 {rnd} 站{name}{label}</h2>'
+    return ('<div class="rc-sec"><h2>最新賽果</h2>'
             '<span class="ln"></span>'
             '<a class="tg" href="/results/" style="text-decoration:none">全部賽果 →</a></div>'
+            f'<p class="podium-round">第 {rnd} 站 · {name}{label}</p>'
             f'<div class="podium-grid">{cards}</div>')
 
 
@@ -614,7 +663,7 @@ def render_home(articles):
         art_sec = ('<div class="rc-sec"><h2>深度文章</h2><span class="ln"></span>'
                    '<a class="tg" href="/articles/" style="text-decoration:none">全部文章 →</a></div>'
                    f'<div class="idx-grid">{cards}</div>')
-    asof = (f'<div class="dash-asof">⏱ 數據截至第 <b>{rnd}</b> 站賽後 · 每週一台北時間自動更新</div>'
+    asof = (f'<div class="dash-asof">數據截至第 <b>{rnd}</b> 站賽後 · 每週一台北時間自動更新</div>'
             if rnd else "")
 
     item_list = {"@type": "ItemList", "itemListElement": [
@@ -630,22 +679,58 @@ def render_home(articles):
     desc = ("F1 台北時間賽曆、各站賽果與歷年百科——非官方繁體中文賽車數據站，"
             "台灣慣用譯名、每週自動更新，另有新手村入門與規則解析專題。")
     body = f"""
-  <section class="rc-hero">
-    <h1>看懂 F1，<br>用台北時間。</h1>
-    <p>積分榜 × 台北時間賽曆 × 各站賽果，每週自動更新；規則解析與譯名對照走深度長文。繁體中文、台灣慣用譯名。</p>
-    {asof}
-  </section>
-  {next_chip}
+  <div class="race-week">
+    <section class="rc-hero">
+      <span class="season">{rc.SEASON} 賽季</span>
+      <h1>看懂 F1，<br>用台北時間。</h1>
+      <nav class="hero-links" aria-label="本季資料"><a href="/calendar/">全季賽曆</a>
+        <a href="/standings/">積分榜</a><a href="/results/">各站賽果</a></nav>
+      {asof}
+    </section>
+    {next_chip}
+  </div>
   {ads.slot_html("home_hero")}
-  {standings_sec}
-  {podium_sec}
+  <div class="race-dashboard"><div>{standings_sec}</div><div>{podium_sec}</div></div>
   {tiles}
   {art_sec}
   {_faq_sec(HOME_FAQ)}
   {ads.script_tag(PUB)}"""
     # page_shell 會自動掛「 | 賽車數據誌」suffix → 這裡只給描述性前半，避免站名重複
     return rc.page_shell(SITE["home_title"],
-                         desc, f"{BASE}/", jsonld, body, "home", extra_css=INDEX_CSS + ads.AD_CSS)
+                         desc, f"{BASE}/", jsonld, body, "home", extra_css=INDEX_CSS + HOME_CSS + ads.AD_CSS)
+
+
+# 純靜態列表保留所有連結；只在瀏覽器成功啟用搜尋後顯示控制項。
+ARTICLE_FILTER = """
+<div class="article-filter" hidden>
+  <label for="article-query">搜尋文章</label>
+  <input id="article-query" type="search" placeholder="輸入標題、車手或賽道" aria-controls="article-list">
+  <output for="article-query" aria-live="polite"></output>
+</div>"""
+ARTICLE_FILTER_JS = r"""
+<script>
+(() => {
+  const filter = document.querySelector('.article-filter');
+  const input = filter.querySelector('input');
+  const status = filter.querySelector('output');
+  const normalize = text => text.normalize('NFKC').toLowerCase().trim();
+  const cards = Array.from(document.querySelectorAll('#article-list .idx-card'), card =>
+    [card, normalize(card.textContent)]);
+  function update() {
+    const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const [card, text] of cards) {
+      card.hidden = !terms.every(term => text.includes(term));
+      if (!card.hidden) count++;
+    }
+    status.textContent = !terms.length ? '' : count ? '找到 ' + count + ' 篇' : '找不到相符文章，請換個關鍵字。';
+  }
+  input.addEventListener('input', update);
+  window.addEventListener('pageshow', update);
+  filter.hidden = false;
+  update();
+})();
+</script>"""
 
 
 def render_articles_index(articles):
@@ -661,10 +746,10 @@ def render_articles_index(articles):
                           rc.breadcrumb_node([("首頁", f"{BASE}/"), ("文章", url)])])
     body = (f'<h1 class="idx-h1">深度文章</h1>'
             f'<div class="idx-intro">規則解析 · 譯名對照 · 賽站專題——長文為主、逐項標註來源，共 {len(articles)} 篇、最新在前。</div>'
-            f'<div class="idx-grid">{cards}</div>'
+            f'{ARTICLE_FILTER}<div class="idx-grid" id="article-list">{cards}</div>{ARTICLE_FILTER_JS}'
             f'{ads.script_tag(PUB)}')
     return rc.page_shell("深度文章", f"賽車數據誌深度文章共 {len(articles)} 篇：F1 規則解析、譯名對照、賽站專題。",
-                         url, jsonld, body, "articles", extra_css=INDEX_CSS + ads.AD_CSS)
+                         url, jsonld, body, "articles", extra_css=INDEX_CSS + FILTER_CSS + ads.AD_CSS)
 
 
 GUIDE_CSS = """
