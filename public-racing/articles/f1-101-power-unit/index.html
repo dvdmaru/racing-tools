@@ -68,6 +68,10 @@
 }
 /* 列表原生：外觀跟文章卡一樣 */
 .ad-native .ad-body{padding:14px 16px 16px}
+
+.art-kicker a { color:var(--fg-soft); text-underline-offset:4px; }
+.art-kicker span { margin-inline:8px; color:var(--dim); }
+.prose > :is(p,h2,h3,ul,ol,blockquote), .art-lede { max-width:46rem; }
 </style>
 </head>
 <body>
@@ -112,7 +116,7 @@
   </header>
 
   <main>
-  <div class="art-kicker">長青指南</div>
+  <div class="art-kicker"><a href="/articles/">文章</a><span aria-hidden="true">/</span>長青指南</div>
   <h1 class="art-h1">F1 動力單元是什麼：引擎、馬達與電池怎麼分工，決定車手何時有力氣</h1>
   <div class="art-meta"><span>2026 年 9 月 25 日</span><span>賽車數據誌</span></div>
   
