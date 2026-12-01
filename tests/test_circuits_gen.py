@@ -171,9 +171,10 @@ class RegistryAndStatGateTests(unittest.TestCase):
         # 2026-11-03 R19 已賽：樣本再推進到 Interlagos（R20 巴西站，11/8 才跑）。
         # 2026-11-13 R20 已賽：未賽樣本推進至 vegas（R21）。
         # 2026-11-24 R21 已賽：未賽樣本推進至 losail（R22 卡達站，11/29 才跑）。
-        s = ci.circuit_summary("losail", self.con)
+        # 2026-12-01 R22 已賽：未賽樣本推進至 yas_marina（R23 阿布達比站，12/6 才跑）。
+        s = ci.circuit_summary("yas_marina", self.con)
         scheduled = self.con.execute(
-            "SELECT count(*) FROM races WHERE circuit_id='losail'").fetchone()[0]
+            "SELECT count(*) FROM races WHERE circuit_id='yas_marina'").fetchone()[0]
         self.assertEqual(len(s["pending"]), 1)
         self.assertEqual(s["hosted"]["value"], scheduled - 1)
 
@@ -269,7 +270,8 @@ class GenerationTests(_Rendered):
         # 2026-11-03 R19 已賽：樣本再推進到 Interlagos（R20 巴西站待賽）。
         # 2026-11-13 R20 已賽：未賽樣本推進至 vegas（R21）。
         # 2026-11-24 R21 已賽：未賽樣本推進至 losail（R22 卡達站待賽）。
-        html = self.page("losail")
+        # 2026-12-01 R22 已賽：未賽樣本推進至 yas_marina（R23 阿布達比站待賽）。
+        html = self.page("yas_marina")
         self.assertIn('<span class="pending">尚未舉行</span>', html)
         self.assertIn("不計入", html)
 

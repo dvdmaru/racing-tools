@@ -252,7 +252,8 @@ class RetirementEraRenderTests(unittest.TestCase):
         # 2026-11-03 R19 已賽（墨西哥城站）：db 推進到 R19，樣本同步推進。
         # 2026-11-13 R20 已賽，樣本同步推進。
         # 2026-11-24 R21 已賽（拉斯維加斯站）：db 推進到 R21，樣本同步推進。
-        self.assertIn("2020 年代（截至 2026 R21）", html.unescape(self.section))
+        # 2026-12-01 R22 已賽（卡達站）：db 推進到 R22，樣本同步推進。
+        self.assertIn("2020 年代（截至 2026 R22）", html.unescape(self.section))
 
 
 if __name__ == "__main__":
