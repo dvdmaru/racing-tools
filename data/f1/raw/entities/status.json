@@ -2,7 +2,7 @@
   "Status": [
     {
       "statusId": "1",
-      "count": "8245",
+      "count": "8253",
       "status": "Finished"
     },
     {
@@ -46,14 +46,14 @@
       "status": "+3 Laps"
     },
     {
+      "statusId": "143",
+      "count": "437",
+      "status": "Lapped"
+    },
+    {
       "statusId": "22",
       "count": "431",
       "status": "Suspension"
-    },
-    {
-      "statusId": "143",
-      "count": "426",
-      "status": "Lapped"
     },
     {
       "statusId": "14",
@@ -62,7 +62,7 @@
     },
     {
       "statusId": "31",
-      "count": "331",
+      "count": "334",
       "status": "Retired"
     },
     {
@@ -684,7 +684,7 @@
   "total": 136,
   "_meta": {
     "url": "https://api.jolpi.ca/ergast/f1/status.json",
-    "fetched_at": "2026-11-24T03:36:11.526356+00:00",
+    "fetched_at": "2026-12-01T03:30:52.024934+00:00",
     "backfill": true
   }
 }
