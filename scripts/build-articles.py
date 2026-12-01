@@ -193,6 +193,9 @@ FILTER_CSS = """
 .article-filter input { width:min(100%,32rem); font:inherit; padding:10px 14px; color:var(--fg);
   border:1px solid var(--line-2); border-radius:6px; background:var(--surface); }
 .article-filter output { display:block; margin-top:6px; color:var(--dim); font-size:14px; }
+/* 搜尋中藏起列表裡的推廣卡（native_list 不是 .idx-card，篩選本身碰不到它；
+   用 class 而不是改 hidden，推廣卡何時顯示仍只由版位程式決定） */
+#article-list.is-filtering .ad-slot { display:none !important; }
 """
 
 INDEX_CSS = """
@@ -713,11 +716,13 @@ ARTICLE_FILTER_JS = r"""
   const filter = document.querySelector('.article-filter');
   const input = filter.querySelector('input');
   const status = filter.querySelector('output');
+  const list = document.getElementById('article-list');
   const normalize = text => text.normalize('NFKC').toLowerCase().trim();
   const cards = Array.from(document.querySelectorAll('#article-list .idx-card'), card =>
     [card, normalize(card.textContent)]);
   function update() {
     const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    list.classList.toggle('is-filtering', terms.length > 0);
     let count = 0;
     for (const [card, text] of cards) {
       card.hidden = !terms.every(term => text.includes(term));
