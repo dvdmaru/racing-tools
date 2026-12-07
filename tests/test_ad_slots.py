@@ -12,6 +12,7 @@ import importlib.util
 import pathlib
 import re
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PUB = ROOT / "public-racing"
@@ -56,13 +57,30 @@ class PlacementTests(unittest.TestCase):
             n = sum(1 for s in _slots(html) if s.startswith("native"))
             self.assertLessEqual(n, 2, p)
 
-    def test_hero_is_below_next_race_and_outside_h1(self):
+    def test_published_hero_is_outside_h1_and_before_dashboard(self):
         html = _read("index.html")
-        h1_end = html.index("</h1>")
-        nxt = html.index('class="next-race"')
         hero = html.index('data-ad-slot="home_hero"')
-        self.assertLess(h1_end, hero)
-        self.assertLess(nxt, hero)
+        self.assertLess(html.index("</h1>"), hero)
+        self.assertLess(hero, html.index('class="race-dashboard"'))
+        if 'class="next-race"' in html:
+            self.assertLess(html.index('class="next-race"'), hero)
+
+    def test_home_hero_position_with_or_without_scheduled_race(self):
+        home_spec = importlib.util.spec_from_file_location(
+            "build_articles_adslots_t", ROOT / "scripts" / "build-articles.py"
+        )
+        home = importlib.util.module_from_spec(home_spec)
+        home_spec.loader.exec_module(home)
+        for next_chip in ('<div class="next-race"></div>', ""):
+            with self.subTest(has_next_race=bool(next_chip)):
+                with patch.object(home, "_next_race_chip", return_value=next_chip):
+                    html = home.render_home([])
+                hero = html.index('data-ad-slot="home_hero"')
+                self.assertLess(html.index("</h1>"), hero)
+                self.assertLess(hero, html.index('class="race-dashboard"'))
+                self.assertEqual('class="next-race"' in html, bool(next_chip))
+                if next_chip:
+                    self.assertLess(html.index(next_chip), hero)
 
     def test_native_list_is_third_card(self):
         html = _read("index.html")
