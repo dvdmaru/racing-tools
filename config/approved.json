@@ -1426,12 +1426,12 @@
     },
     {
       "slug": "f1-first-pole-wait",
-      "article_sha256": "d24bc5c18daaf4bbeb2383a84642574205efca5e1bec82ff9e63540cc6ace2f4",
+      "article_sha256": "992e9fc4a5997eae2a68ba2c1953bff106931e5a67b360d763b2d7aa1a817501",
       "facts_sha256": null,
       "check_report_sha256": null,
       "approved_by": "charlie",
-      "approved_at": "2026-12-07T10:20:06+08:00",
-      "note": "2026-12-07 選題台 R1，依 Charlie 11/22 七站雙席查核後自動上線授權代登。Claude Opus、Agy Argon 定稿查核，FIA 最終排位、發車與正賽，F1DB v2026.23.0 歷史重算。證據在 CoWork/Charlie/2026-12-07/topic-desk/racing。"
+      "approved_at": "2026-12-07T10:45:28+08:00",
+      "note": "2026-12-07 選題台 R1，依 Charlie 11/22 七站雙席查核後自動上線授權代登。Claude Opus、Agy Argon 定稿查核，FIA 最終排位、發車與正賽，F1DB v2026.23.0 歷史重算。證據在 CoWork/Charlie/2026-12-07/topic-desk/racing。 部署前跨頁事實檢核要求修正一處已起跑場次的措辭，兩席對唯一修改皆 PASS 後重新綁定。"
     }
   ]
 }
