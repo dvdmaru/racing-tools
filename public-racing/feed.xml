@@ -6,6 +6,13 @@
   <description>一級方程式積分榜、台北時間賽曆、各站賽果，與規則解析、譯名對照等長青專題。繁體中文。</description>
   <language>zh-Hant</language>
   <item>
+    <title>F1 首座桿位要等幾場？哈賈爾第 43 次起跑，歷史最早與最晚對照</title>
+    <link>https://racing.twtools.cc/articles/f1-first-pole-wait/</link>
+    <guid>https://racing.twtools.cc/articles/f1-first-pole-wait/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
+    <description>從 1950 年逐站重算，分開看正賽起跑、排位出賽，以及衝刺週末的桿位歸屬。</description>
+  </item>
+  <item>
     <title>F1 單季勝場榜：安東內利卡達第 10 勝排第幾？</title>
     <link>https://racing.twtools.cc/articles/f1-single-season-wins/</link>
     <guid>https://racing.twtools.cc/articles/f1-single-season-wins/</guid>
@@ -137,13 +144,6 @@
     <guid>https://racing.twtools.cc/articles/f1-101-grid-data-reading/</guid>
     <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
     <description>本站賽果表的『發車』欄，放的是資料源的 grid 值。它和本站排位表的名次並排，看得出哪幾筆不同；單靠這兩欄，看不出不同的原因。0 在我們能查到的資料源文件裡沒有定義。</description>
-  </item>
-  <item>
-    <title>封王算術能證明「追不上了」，證明不了「最後會追上」</title>
-    <link>https://racing.twtools.cc/articles/f1-101-championship-scenarios/</link>
-    <guid>https://racing.twtools.cc/articles/f1-101-championship-scenarios/</guid>
-    <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
-    <description>封王上限篩檢不成立時，只能讀成「還沒在算術上確定」：式子把積分領先者的分數停在截點，剩下的每一場只填最高值，所以讀不出誰比較有機會。</description>
   </item>
 </channel>
 </rss>
