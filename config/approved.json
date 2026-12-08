@@ -1432,6 +1432,15 @@
       "approved_by": "charlie",
       "approved_at": "2026-12-07T10:45:28+08:00",
       "note": "2026-12-07 選題台 R1，依 Charlie 11/22 七站雙席查核後自動上線授權代登。Claude Opus、Agy Argon 定稿查核，FIA 最終排位、發車與正賽，F1DB v2026.23.0 歷史重算。證據在 CoWork/Charlie/2026-12-07/topic-desk/racing。 部署前跨頁事實檢核要求修正一處已起跑場次的措辭，兩席對唯一修改皆 PASS 後重新綁定。"
+    },
+    {
+      "slug": "f1-career-wins",
+      "article_sha256": "691615cf32852d8e16b907c10a8c496b4e7334a17553bfb2ebcdc195e916639c",
+      "facts_sha256": null,
+      "check_report_sha256": null,
+      "approved_by": "charlie",
+      "approved_at": "2026-12-08T10:38:27+08:00",
+      "note": "2026-12-08 選題台 R1，依 Charlie 11/22 自動上線授權代登。Claude Opus、Agy Argon 查核，末輪 Argon PASS，Claude 出處修正已用 F1 官網兩個直接來源收斂。FIA 正式結果、F1DB v2026.23.0 與 Jolpica 逐站交叉重算。證據在 CoWork/Charlie/2026-12-08/topic-desk/racing。"
     }
   ]
 }
