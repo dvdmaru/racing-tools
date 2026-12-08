@@ -6,6 +6,13 @@
   <description>一級方程式積分榜、台北時間賽曆、各站賽果，與規則解析、譯名對照等長青專題。繁體中文。</description>
   <language>zh-Hant</language>
   <item>
+    <title>F1 生涯勝場榜：維斯塔潘 76 勝排第三，前 15 名起跑數與勝率</title>
+    <link>https://racing.twtools.cc/articles/f1-career-wins/</link>
+    <guid>https://racing.twtools.cc/articles/f1-career-wins/</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 +0800</pubDate>
+    <description>漢米爾頓 106 勝、舒馬克 91 勝，對照每位車手實際起跑的場數。</description>
+  </item>
+  <item>
     <title>F1 首座桿位要等幾場？哈賈爾第 43 次起跑，歷史最早與最晚對照</title>
     <link>https://racing.twtools.cc/articles/f1-first-pole-wait/</link>
     <guid>https://racing.twtools.cc/articles/f1-first-pole-wait/</guid>
@@ -137,13 +144,6 @@
     <guid>https://racing.twtools.cc/articles/f1-101-grid-to-finish/</guid>
     <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
     <description>同樣是 +5，可能是一台車跑過五個人，也可能有多台車先退賽。起點與終點的淨差不是場上超車紀錄。</description>
-  </item>
-  <item>
-    <title>怎麼讀本站賽果表的『發車』欄：把它和本站排位表的名次並排</title>
-    <link>https://racing.twtools.cc/articles/f1-101-grid-data-reading/</link>
-    <guid>https://racing.twtools.cc/articles/f1-101-grid-data-reading/</guid>
-    <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
-    <description>本站賽果表的『發車』欄，放的是資料源的 grid 值。它和本站排位表的名次並排，看得出哪幾筆不同；單靠這兩欄，看不出不同的原因。0 在我們能查到的資料源文件裡沒有定義。</description>
   </item>
 </channel>
 </rss>
