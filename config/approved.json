@@ -1441,6 +1441,15 @@
       "approved_by": "charlie",
       "approved_at": "2026-12-08T10:38:27+08:00",
       "note": "2026-12-08 選題台 R1，依 Charlie 11/22 自動上線授權代登。Claude Opus、Agy Argon 查核，末輪 Argon PASS，Claude 出處修正已用 F1 官網兩個直接來源收斂。FIA 正式結果、F1DB v2026.23.0 與 Jolpica 逐站交叉重算。證據在 CoWork/Charlie/2026-12-08/topic-desk/racing。"
+    },
+    {
+      "slug": "f1-constructors-close-finishes",
+      "article_sha256": "3b812dddf7b3bdd8694948f09e4eb5f5557c59d7b5a303ad458934fc8dd0f448",
+      "facts_sha256": null,
+      "check_report_sha256": null,
+      "approved_by": "charlie",
+      "approved_at": "2026-12-11T08:54:29+08:00",
+      "note": "依 Charlie 11/22 選題台自動上線授權代登。刊登稿經 Claude Opus、Agy Argon 查核與修訂，包含截至台北 12/11 上午的 FIA 文件與 1958–2026 年 F1 官方年度榜重算。完整記錄見 CoWork/Charlie/2026-12-11/topic-desk/racing。"
     }
   ]
 }
