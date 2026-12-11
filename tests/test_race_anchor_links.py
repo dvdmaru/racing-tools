@@ -74,15 +74,20 @@ class PublishedAnchorTests(unittest.TestCase):
         home = (PUB / "index.html").read_text(encoding="utf-8")
         links = re.findall(r'href="/calendar/#round-(\d+)"', home)
         if 'class="next-race"' not in home:
-            self.skipTest("首頁沒有下一站卡片（賽季已結束）")
-        self.assertTrue(links, "首頁有下一站卡片卻沒有「看本站場次」連結")
+            self.assertEqual(links, [])
+            final_round = max(map(int, self.cal_ids))
+            self.assertIn(f'<p class="podium-round">第 {final_round} 站 ·', home)
+        else:
+            self.assertTrue(links, "首頁有下一站卡片卻沒有「看本站場次」連結")
         self.assertEqual(sorted(set(links) - self.cal_ids), [], "首頁連到賽曆上不存在的站")
 
     def test_calendar_jump_links_resolve(self):
         links = re.findall(r'href="#round-(\d+)"', self.cal_html)
         if "data-cal-next" not in self.cal_html:
-            self.skipTest("賽曆沒有下一站區塊（賽季已結束）")
-        self.assertTrue(links)
+            self.assertIn(f"已完賽 {len(self.cal_ids)} 站", self.cal_html)
+            self.assertEqual(links, [])
+        else:
+            self.assertTrue(links)
         self.assertEqual(sorted(set(links) - self.cal_ids), [])
 
 

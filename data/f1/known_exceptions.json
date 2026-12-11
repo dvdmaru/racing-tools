@@ -478,36 +478,6 @@
       "approval_note": "裁決包批次核准（A-D 群，Fable 預審史實錨點後 Charlie 具名核准）"
     },
     {
-      "id": "EX-038",
-      "invariant": "I10",
-      "scope": {
-        "season": 2026,
-        "championship": "constructor"
-      },
-      "status": "approved",
-      "reason": "2026 賽季進行中（seasons.status='in_progress'）：constructor 榜首（mercedes）是『目前領先者』不是冠軍。比照 f1stats._is_completed，進行中賽季不頒冠軍。此為唯一 in_progress 賽季。",
-      "evidence": "data/f1/raw/standings/constructor-2026.json；races.json 顯示 2026 尚有未跑場次",
-      "fingerprint": "5d2c2de6e40634c30d12b12e39e27f6d9787a2ca7e689c201e717224734f1626",
-      "approved_by": "charlie",
-      "approved_date": "2026-07-21",
-      "approval_note": "裁決包批次核准（A-D 群，Fable 預審史實錨點後 Charlie 具名核准）"
-    },
-    {
-      "id": "EX-039",
-      "invariant": "I10",
-      "scope": {
-        "season": 2026,
-        "championship": "driver"
-      },
-      "status": "approved",
-      "reason": "2026 賽季進行中（seasons.status='in_progress'）：driver 榜首（antonelli）是『目前領先者』不是冠軍。比照 f1stats._is_completed，進行中賽季不頒冠軍。此為唯一 in_progress 賽季。",
-      "evidence": "data/f1/raw/standings/driver-2026.json；races.json 顯示 2026 尚有未跑場次",
-      "fingerprint": "65c4a2a92f2b122dbb07e4a63f995896975e514b4ce4cc351c44a0f2dde10f4c",
-      "approved_by": "charlie",
-      "approved_date": "2026-07-21",
-      "approval_note": "裁決包批次核准（A-D 群，Fable 預審史實錨點後 Charlie 具名核准）"
-    },
-    {
       "id": "EX-040",
       "invariant": "I6",
       "scope": {

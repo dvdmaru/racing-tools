@@ -242,18 +242,7 @@ class RetirementEraRenderTests(unittest.TestCase):
         self.assertNotIn("db.sqlite", self.section)
 
     def test_2020s_scope_is_explicit(self):
-        # 2026-08-24 R12 已賽：db 推進到 R12，對產物實值同步更新。
-        # 2026-09-11 R13 已賽（義大利站）：db 推進到 R13，樣本同步推進。
-        # 2026-09-21 R14 已賽（西班牙站）：db 推進到 R14，樣本同步推進。
-        # 2026-09-27 R15 已賽（亞塞拜然站）：db 推進到 R15，樣本同步推進。
-        # 2026-10-10 R16 已賽（巴林站，馬來西亞雪邦）：db 推進到 R16，樣本同步推進。
-        # 2026-10-12 R17 已賽（新加坡站）：db 推進到 R17，樣本同步推進。
-        # 2026-10-27 R18 已賽（美國站）：db 推進到 R18，樣本同步推進。
-        # 2026-11-03 R19 已賽（墨西哥城站）：db 推進到 R19，樣本同步推進。
-        # 2026-11-13 R20 已賽，樣本同步推進。
-        # 2026-11-24 R21 已賽（拉斯維加斯站）：db 推進到 R21，樣本同步推進。
-        # 2026-12-01 R22 已賽（卡達站）：db 推進到 R22，樣本同步推進。
-        self.assertIn("2020 年代（截至 2026 R22）", html.unescape(self.section))
+        self.assertIn("2020 年代（截至 2026 R23）", html.unescape(self.section))
 
 
 if __name__ == "__main__":

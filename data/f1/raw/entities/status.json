@@ -2,7 +2,7 @@
   "Status": [
     {
       "statusId": "1",
-      "count": "8253",
+      "count": "8266",
       "status": "Finished"
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "statusId": "143",
-      "count": "437",
+      "count": "443",
       "status": "Lapped"
     },
     {
@@ -62,7 +62,7 @@
     },
     {
       "statusId": "31",
-      "count": "334",
+      "count": "337",
       "status": "Retired"
     },
     {
@@ -684,7 +684,7 @@
   "total": 136,
   "_meta": {
     "url": "https://api.jolpi.ca/ergast/f1/status.json",
-    "fetched_at": "2026-12-01T03:30:52.024934+00:00",
+    "fetched_at": "2026-12-11T01:49:50.375304+00:00",
     "backfill": true
   }
 }

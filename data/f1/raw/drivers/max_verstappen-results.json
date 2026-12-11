@@ -1,6 +1,6 @@
 {
   "driverId": "max_verstappen",
-  "total": 255,
+  "total": 256,
   "Races": [
     {
       "season": "2015",
@@ -15076,11 +15076,68 @@
           }
         }
       ]
+    },
+    {
+      "season": "2026",
+      "round": "23",
+      "url": "https://en.wikipedia.org/wiki/2026_Abu_Dhabi_Grand_Prix",
+      "raceName": "Abu Dhabi Grand Prix",
+      "Circuit": {
+        "circuitId": "yas_marina",
+        "url": "https://en.wikipedia.org/wiki/Yas_Marina_Circuit",
+        "circuitName": "Yas Marina Circuit",
+        "Location": {
+          "lat": "24.4672",
+          "long": "54.6031",
+          "locality": "Abu Dhabi",
+          "country": "UAE"
+        }
+      },
+      "date": "2026-12-06",
+      "time": "13:00:00Z",
+      "Results": [
+        {
+          "number": "3",
+          "position": "1",
+          "positionText": "1",
+          "points": "25",
+          "Driver": {
+            "driverId": "max_verstappen",
+            "permanentNumber": "3",
+            "code": "VER",
+            "url": "http://en.wikipedia.org/wiki/Max_Verstappen",
+            "givenName": "Max",
+            "familyName": "Verstappen",
+            "dateOfBirth": "1997-09-30",
+            "nationality": "Dutch"
+          },
+          "Constructor": {
+            "constructorId": "red_bull",
+            "url": "https://en.wikipedia.org/wiki/Red_Bull_Racing",
+            "name": "Red Bull",
+            "nationality": "Austrian"
+          },
+          "grid": "4",
+          "laps": "58",
+          "status": "Finished",
+          "Time": {
+            "millis": "5256635",
+            "time": "1:27:36.635"
+          },
+          "FastestLap": {
+            "rank": "1",
+            "lap": "36",
+            "Time": {
+              "time": "1:27.335"
+            }
+          }
+        }
+      ]
     }
   ],
   "_meta": {
     "url": "https://api.jolpi.ca/ergast/f1/drivers/max_verstappen/results.json",
-    "fetched_at": "2026-12-01T03:31:42.125759+00:00",
+    "fetched_at": "2026-12-11T01:50:42.648999+00:00",
     "backfill": true
   }
 }

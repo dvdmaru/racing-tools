@@ -99,18 +99,18 @@ class RosterAndGoldenGateTests(unittest.TestCase):
 class FormulaOracleTests(unittest.TestCase):
     """至少三隊以獨立 SQL 驗算四欄，SQL 不呼叫 f1stats 實作。"""
 
-    def test_four_fields_against_independent_sql_for_three_teams(self):
+    def test_four_fields_against_independent_sql_for_four_teams(self):
         con = fs.connect_db()
         try:
-            for cid in ("ferrari", "mclaren", "aston_martin"):
+            for cid in ("ferrari", "mclaren", "aston_martin", "mercedes"):
                 got = cg._computed_row(cid, con, cg.AS_OF)
                 champ = con.execute(
                     "SELECT count(*) FROM constructor_standings cs JOIN seasons s ON s.year=cs.season "
-                    "WHERE cs.constructor_id=? AND cs.position=1 AND s.status='completed' AND cs.season<=2026",
+                    "WHERE cs.constructor_id=? AND cs.position=1 AND s.status='completed' AND cs.season<2026",
                     (cid,)).fetchone()[0]
                 years = [r[0] for r in con.execute(
                     "SELECT cs.season FROM constructor_standings cs JOIN seasons s ON s.year=cs.season "
-                    "WHERE cs.constructor_id=? AND cs.position=1 AND s.status='completed' AND cs.season<=2026 "
+                    "WHERE cs.constructor_id=? AND cs.position=1 AND s.status='completed' AND cs.season<2026 "
                     "ORDER BY cs.season", (cid,))]
                 wins = con.execute(
                     "SELECT count(*) FROM (SELECT DISTINCT season,round FROM results "
