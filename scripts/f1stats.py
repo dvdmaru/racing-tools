@@ -527,15 +527,16 @@ def constructor_career_db(cid, con, as_of=None):
 
 
 def constructor_championships_db(cid, con, as_of=None):
-    """車隊冠軍＝1958 起已完成賽季的車隊榜第 1；進行中賽季榜首不計冠軍。"""
+    """車隊冠軍只計完成賽季；指定 as_of 時，該季收官站必須已到。"""
     ap = _as_of_pair(as_of)
     sql = ("SELECT cs.season AS season, cs.points AS points, cs.wins AS wins "
            "FROM constructor_standings cs JOIN seasons s ON s.year=cs.season "
            "WHERE cs.constructor_id=? AND cs.position=1 AND s.status='completed'")
     params = [cid]
     if ap is not None:
-        sql += " AND cs.season <= ?"
-        params.append(ap[0])
+        sql += (" AND (cs.season < ? OR (cs.season = ? AND ? >= (SELECT MAX(r.round) "
+                "FROM races r WHERE r.season=cs.season)))")
+        params.extend((ap[0], ap[0], ap[1]))
     sql += " ORDER BY cs.season"
     detail = [
         {"season": r["season"], "points": _fmt_points(r["points"]),

@@ -20,6 +20,8 @@
 
 跑法：python3 -m unittest discover -s tests -v
 """
+from contextlib import contextmanager
+from unittest.mock import patch
 import hashlib
 import html as html_lib
 import importlib.util
@@ -58,6 +60,24 @@ HUNGARY_BLUE_FLAG = "f1-2026-r11-hungary-blue-flag-failure"
 DUTCH_REPORT = "f1-2026-r12-dutch-report"
 
 
+@contextmanager
+def before_abu_dhabi_2026():
+    """Keep the actual schedule; model the results available before its last race."""
+    generator = il._gs()
+    available = generator.season_round_numbers
+
+    def published_results(year):
+        rounds = available(year)
+        return [rnd for rnd in rounds if rnd != 23] if year == 2026 else rounds
+
+    il.clear_caches()
+    try:
+        with patch.object(generator, "season_round_numbers", side_effect=published_results):
+            yield
+    finally:
+        il.clear_caches()
+
+
 def strip_tags(html):
     return html_lib.unescape(re.sub(r"<[^>]+>", "", html))
 
@@ -88,28 +108,14 @@ class RoundLinkIndexTests(unittest.TestCase):
         self.assertEqual(il.round_link_index(2002)["匈牙利站"], (2002, 13))
 
     def test_unraced_round_has_no_page_and_is_not_linkable(self):
-        """2026-08-24 R12 已賽/tsunoda 擴編，樣本推進：R12 荷蘭站已完賽，
-        改用 R13 義大利站尚未完賽＝沒有分站頁 → 判定表不得收（收了就是死連結）。
-        2026-09-11 R13 已賽，樣本再推進：改用 R14 西班牙站（馬德里，9/13 才跑）。
-        2026-09-21 R14 已賽，樣本再推進：改用 R15 亞塞拜然站（巴庫，9/26 才跑）。
-        2026-09-27 R15 已賽，樣本再推進：改用 R16 巴林站（馬來西亞雪邦，10/4 才跑）。
-        2026-10-10 R16 已賽，樣本再推進：改用 R17 新加坡站（濱海灣，10/11 才跑）；
-        R16 現在有頁、判定表應收。
-        2026-10-12 R17 已賽，樣本再推進：改用 R18 美國站（美洲賽道，10/25 才跑）；
-        R17 新加坡站現在有頁、判定表應收。
-        2026-10-27 R18 已賽，樣本再推進：改用 R19 墨西哥城站（羅德里格斯兄弟賽道，11/1 才跑）；
-        R18 美國站現在有頁、判定表應收。
-        2026-11-03 R19 已賽，樣本再推進：改用 R20 巴西站（Interlagos，11/8 才跑）；
-        R19 墨西哥城站現在有頁、判定表應收。"""
-        # 2026-11-13 R20 已賽：負向樣本推進R21，正向樣本推R20。
-        # 2026-11-24 R21 已賽：負向樣本推進R22（卡達站，11/29 才跑），正向樣本推R21。
-        # 2026-12-01 R22 已賽：負向樣本推進R23（阿布達比站，12/6 才跑），正向樣本推R22。
-        idx = il.round_link_index(2026)
-        self.assertNotIn("阿布達比站", idx)
-        self.assertEqual(idx.get("卡達站"), (2026, 22))
-        built = set(gs.season_round_numbers(2026))
-        self.assertNotIn(23, built, "前提：R23 要真的還沒有頁，否則這條在測空氣")
-        self.assertTrue(all(r in built for _y, r in idx.values()))
+        self.assertEqual(il.round_link_index(2026).get("阿布達比站"), (2026, 23))
+        with before_abu_dhabi_2026():
+            idx = il.round_link_index(2026)
+            self.assertNotIn("阿布達比站", idx)
+            self.assertEqual(idx.get("卡達站"), (2026, 22))
+            built = set(il._gs().season_round_numbers(2026))
+            self.assertNotIn(23, built)
+            self.assertTrue(all(r in built for _y, r in idx.values()))
 
     def test_non_round_year_is_empty(self):
         """不在 config round_years 的賽季完全沒有分站頁 → 空表。"""
@@ -252,14 +258,12 @@ class LinkifyRoundsTests(unittest.TestCase):
         raced, linked_raced = il.linkify_rounds("<p>上一站是墨西哥城站。</p>", 2026)
         self.assertIn("/seasons/2026/rounds/19/", raced, "R19 已賽、有頁 → 應連")
         self.assertEqual([r for _y, r, _t in linked_raced], [19])
-        # 2026-11-13 R20 已賽：未賽樣本推進R21。
-        # 2026-11-24 R21 已賽：未賽樣本推進R22（卡達站）。
-        # 2026-12-01 R22 已賽：未賽樣本推進R23（阿布達比站）。
-        src = "<p>下一站是阿布達比站。</p>"
-        out26, linked26 = il.linkify_rounds(src, 2026)
-        self.assertNotIn("/seasons/2026/rounds/23/", out26)
-        self.assertNotIn("阿布達比站</a>", out26)
-        self.assertEqual(linked26, [])
+        with before_abu_dhabi_2026():
+            src = "<p>下一站是阿布達比站。</p>"
+            out26, linked26 = il.linkify_rounds(src, 2026)
+            self.assertNotIn("/seasons/2026/rounds/23/", out26)
+            self.assertNotIn("阿布達比站</a>", out26)
+            self.assertEqual(linked26, [])
 
     def test_headings_are_not_linked_using_the_real_title(self):
         """真實素材：文章標題就是「匈牙利站戰報：…」。標題內不得長連結，內文才連。"""
@@ -624,21 +628,10 @@ class RoundMentionFingerprintTests(unittest.TestCase):
         self.assertEqual(before["rounds"], self._fp()["rounds"])
 
     def test_article_mentioning_an_unraced_round_changes_nothing(self):
-        """2026-08-24 R12 已賽，樣本推進：改用義大利站（R13，還沒有頁）
-        → 提到它不得產生任何指紋變動。
-        2026-09-11 R13 已賽，樣本再推進：改用西班牙站（R14，馬德里，9/13 才跑）。
-        2026-09-21 R14 已賽，樣本再推進：改用亞塞拜然站（R15，巴庫，9/26 才跑）。
-        2026-09-27 R15 已賽，樣本再推進：改用巴林站（R16，馬來西亞雪邦，10/4 才跑）。
-        2026-10-10 R16 已賽，樣本再推進：改用新加坡站（R17，濱海灣，10/11 才跑）。
-        2026-10-12 R17 已賽，樣本再推進：改用美國站（R18，美洲賽道，10/25 才跑）。
-        2026-10-27 R18 已賽，樣本再推進：改用墨西哥城站（R19，羅德里格斯兄弟賽道，11/1 才跑）。
-        2026-11-03 R19 已賽，樣本再推進：改用巴西站（R20，Interlagos，11/8 才跑）。"""
-        before = self._fp()
-        # 2026-11-13 R20 已賽：未賽樣本推進R21。
-        # 2026-11-24 R21 已賽：未賽樣本推進R22（卡達站）。
-        # 2026-12-01 R22 已賽：未賽樣本推進R23（阿布達比站）。
-        self.add_article("synthetic-abu-dhabi", "下一站阿布達比站的看點。", season="2026")
-        self.assertEqual(before["rounds"], self._fp()["rounds"])
+        with before_abu_dhabi_2026():
+            before = self._fp()
+            self.add_article("synthetic-abu-dhabi", "下一站阿布達比站的看點。", season="2026")
+            self.assertEqual(before["rounds"], self._fp()["rounds"])
 
     def test_unapproved_article_does_not_change_fingerprint(self):
         before = self._fp()

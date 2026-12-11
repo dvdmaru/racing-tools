@@ -15,6 +15,7 @@
 
 ## 最新文章
 
+- [F1 車隊榜季軍只差 1 分：紅牛 485、麥拉倫 484，歷年有多接近？](https://racing.twtools.cc/articles/f1-constructors-close-finishes/)（2026-12-11）
 - [F1 生涯勝場榜：維斯塔潘 76 勝排第三，前 15 名起跑數與勝率](https://racing.twtools.cc/articles/f1-career-wins/)（2026-12-08）
 - [F1 首座桿位要等幾場？哈賈爾第 43 次起跑，歷史最早與最晚對照](https://racing.twtools.cc/articles/f1-first-pole-wait/)（2026-12-07）
 - [F1 單季勝場榜：安東內利卡達第 10 勝排第幾？](https://racing.twtools.cc/articles/f1-single-season-wins/)（2026-11-30）
@@ -24,7 +25,6 @@
 - [F1 阿布達比大獎賽賽道百科：Yas Marina 歷屆極點、冠軍與台北時間賽程](https://racing.twtools.cc/articles/f1-abu-dhabi-grand-prix-yas-marina-guide/)（2026-11-13）
 - [維斯塔潘巴西站第 21 位起跑拿第 2：F1 後排起跑歷史對照](https://racing.twtools.cc/articles/f1-verstappen-brazil-21st-second-grid-history/)（2026-11-10）
 - [F1 卡達大獎賽賽道百科：Lusail 歷屆極點、冠軍與台北時間賽程](https://racing.twtools.cc/articles/f1-qatar-grand-prix-lusail-guide/)（2026-11-03）
-- [F1 拉斯維加斯大獎賽賽道百科：2023 年至今歷屆極點、冠軍與台北時間賽程](https://racing.twtools.cc/articles/f1-las-vegas-grand-prix-guide/)（2026-10-31）
 
 ## 文章與更新
 
@@ -38,7 +38,7 @@
 
 ## 歷年賽季（百科）
 
-- [歷年賽季索引](https://racing.twtools.cc/seasons/)：逐季總覽、各季子頁與單場分站頁，涵蓋 1950 至 2026 年，共 425 頁。資料源為 jolpica-f1（Ergast 相容、由志願者維護的開源專案）的公開 API 快照，實體頁每一筆明細都標到它所依據的來源快照檔；本站非官方整理，數字以 FIA 與賽事官方公告為準。
+- [歷年賽季索引](https://racing.twtools.cc/seasons/)：逐季總覽、各季子頁與單場分站頁，涵蓋 1950 至 2026 年，共 426 頁。資料源為 jolpica-f1（Ergast 相容、由志願者維護的開源專案）的公開 API 快照，實體頁每一筆明細都標到它所依據的來源快照檔；本站非官方整理，數字以 FIA 與賽事官方公告為準。
 - https://racing.twtools.cc/seasons/2026/
 - https://racing.twtools.cc/seasons/2026/drivers/hamilton/
 - https://racing.twtools.cc/seasons/2026/drivers/max-verstappen/
@@ -75,6 +75,7 @@
 - https://racing.twtools.cc/seasons/2026/rounds/20/
 - https://racing.twtools.cc/seasons/2026/rounds/21/
 - https://racing.twtools.cc/seasons/2026/rounds/22/
+- https://racing.twtools.cc/seasons/2026/rounds/23/
 - https://racing.twtools.cc/seasons/2025/
 - https://racing.twtools.cc/seasons/2025/drivers/hamilton/
 - https://racing.twtools.cc/seasons/2025/drivers/max-verstappen/

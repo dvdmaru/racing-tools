@@ -271,8 +271,9 @@ class InProgressSeasonGuard(_DbCase):
     """衍生統計紀律：「榜首＝冠軍」類 claim 在賽季跑完前不成立（2026 進行中）。"""
 
     def test_positive_champion_claim_on_running_season_blocks(self):
-        self.assertFalse(chk.SeasonOracle(self.con, 2026).complete, "fixture 前提：2026 尚未跑完")
-        ok, _actual, detail = chk.verify_claim(self.con, self._claim(
+        con = self._forked_db([("DELETE FROM results WHERE season=? AND round=?", (2026, 23))])
+        self.assertFalse(chk.SeasonOracle(con, 2026).complete)
+        ok, _actual, detail = chk.verify_claim(con, self._claim(
             2026, kind="champion_points", driver="max_verstappen", value=1))
         self.assertFalse(ok)
         self.assertIn("尚未跑完", detail)

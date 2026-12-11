@@ -19,6 +19,7 @@ import math
 import pathlib
 import sqlite3
 import unittest
+from season_2026_fixture import after_qatar
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "f1" / "db.sqlite"
@@ -92,14 +93,12 @@ class PureJudgementTests(unittest.TestCase):
 
 
 @unittest.skipUnless(DB.exists(), "db.sqlite 不存在（先跑 build-f1-db.py）")
-class RealDataTests(unittest.TestCase):
+class BeforeFinaleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.con = fs.connect_db()
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.con.close()
+        source = fs.connect_db()
+        cls.addClassCleanup(source.close)
+        cls.con = cls.enterClassContext(after_qatar(fs, connection=source))
 
     def test_2026_antonelli_clinched_both_paths_agree(self):
         j = fs.driver_title_clinched_json(2026)
@@ -134,14 +133,25 @@ class RealDataTests(unittest.TestCase):
         finally:
             fs._schedule_rounds = orig
 
+
+@unittest.skipUnless(DB.exists(), "db.sqlite 不存在（先跑 build-f1-db.py）")
+class RealDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.con = fs.connect_db()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.con.close()
+
     def test_completed_seasons_unchanged(self):
-        """已完成賽季：冠軍列與舊定義（completed 且 position=1）逐列相同；35 位、各人次數不變。"""
+        """已完成賽季：冠軍列與舊定義（completed 且 position=1）逐列相同；各人次數不變。"""
         old = [tuple(r) for r in self.con.execute(OLD_COMPLETED_SQL).fetchall()]
         rows = fs.driver_title_rows_db(self.con)
         self.assertEqual([(s, d) for s, d, _p, _w, c in rows if not c], old)
-        self.assertEqual(len({d for _s, d in old}), 35)
+        self.assertEqual(len({d for _s, d in old}), 36)
         clinched = [(s, d) for s, d, _p, _w, c in rows if c]
-        self.assertEqual(clinched, [(2026, "antonelli")])
+        self.assertEqual(clinched, [])
         self.assertEqual(len({d for _s, d, *_ in rows}), 36)
         # 各人次數（舊定義）＝新定義去掉封王季
         for did in {d for _s, d in old}:
@@ -156,8 +166,8 @@ class RealDataTests(unittest.TestCase):
         self.assertEqual(db["formula"], fs.DRIVER_TITLE_FORMULA)
         self.assertEqual([x["season"] for x in db["detail"]], [2026])
         self.assertEqual([x["season"] for x in js["detail"]], [2026])
-        self.assertTrue(db["detail"][0]["clinched"])
-        self.assertTrue(js["detail"][0]["clinched"])
+        self.assertFalse(db["detail"][0].get("clinched", False))
+        self.assertFalse(js["detail"][0].get("clinched", False))
         # as_of 截斷粒度是賽季：as_of 落在 2025 → 不含 2026
         self.assertEqual(fs.driver_championships_db(
             "antonelli", self.con, as_of={"season": 2025, "round": 24})["value"], 0)
@@ -170,7 +180,7 @@ class RealDataTests(unittest.TestCase):
                              did)
 
     def test_constructor_championships_unchanged(self):
-        """車隊冠軍不動：仍只認已完成賽季；2026 車隊榜首不計。"""
+        """車隊冠軍不動：仍只認已完成賽季；2026 收官後才計。"""
         rows = self.con.execute(
             "SELECT cs.constructor_id, count(*) FROM constructor_standings cs "
             "JOIN seasons s ON s.year=cs.season WHERE cs.position=1 AND s.status='completed' "
@@ -180,8 +190,12 @@ class RealDataTests(unittest.TestCase):
             self.assertEqual(fs.constructor_championships(cid)["value"], n, cid)
         leader = self.con.execute(
             "SELECT constructor_id FROM constructor_standings WHERE season=2026 AND position=1").fetchone()[0]
-        self.assertNotIn(2026, [x["season"] for x in fs.constructor_championships_db(leader, self.con)["detail"]])
-        self.assertNotIn(2026, [x["season"] for x in fs.constructor_championships(leader)["detail"]])
+        self.assertIn(2026, [x["season"] for x in fs.constructor_championships_db(leader, self.con)["detail"]])
+        self.assertIn(2026, [x["season"] for x in fs.constructor_championships(leader)["detail"]])
+        self.assertNotIn(2026, [x["season"] for x in fs.constructor_championships_db(
+            leader, self.con, as_of=(2026, 22))["detail"]])
+        self.assertIn(2026, [x["season"] for x in fs.constructor_championships_db(
+            leader, self.con, as_of=(2026, 23))["detail"]])
 
     def test_invariant_i5_dualpath_consistent(self):
         inv = _load("check_f1_invariants_title_clinch", "check-f1-invariants.py")

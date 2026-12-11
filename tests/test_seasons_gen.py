@@ -20,6 +20,7 @@ import re
 import shutil
 import tempfile
 import unittest
+from season_2026_fixture import after_qatar
 from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -49,6 +50,11 @@ ALLOWED_HOSTS = {
 
 class IndexInProgressTests(unittest.TestCase):
     """索引頁：進行中賽季不顯示冠軍。"""
+
+
+    @classmethod
+    def setUpClass(cls):
+        cls.enterClassContext(after_qatar(fs, generator=g))
 
     def test_completed_season_shows_champion(self):
         row = g.index_row(2002)
@@ -746,6 +752,11 @@ class PreWCCConstructorTests(unittest.TestCase):
 class InProgressSeasonRenderTests(unittest.TestCase):
     """2026 進行中賽季：render_season 不再拒產，改 in-progress 變體
     （進行中 tag、已跑/排定、無冠軍定案語、每週自動更新；sprint 季圖 gate 過）。"""
+
+
+    @classmethod
+    def setUpClass(cls):
+        cls.enterClassContext(after_qatar(fs, generator=g))
 
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())

@@ -6,6 +6,13 @@
   <description>一級方程式積分榜、台北時間賽曆、各站賽果，與規則解析、譯名對照等長青專題。繁體中文。</description>
   <language>zh-Hant</language>
   <item>
+    <title>F1 車隊榜季軍只差 1 分：紅牛 485、麥拉倫 484，歷年有多接近？</title>
+    <link>https://racing.twtools.cc/articles/f1-constructors-close-finishes/</link>
+    <guid>https://racing.twtools.cc/articles/f1-constructors-close-finishes/</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+    <description>從阿布達比的 5 秒罰則，看 1958 年以來相鄰名次差距，附 139 筆可下載資料。</description>
+  </item>
+  <item>
     <title>F1 生涯勝場榜：維斯塔潘 76 勝排第三，前 15 名起跑數與勝率</title>
     <link>https://racing.twtools.cc/articles/f1-career-wins/</link>
     <guid>https://racing.twtools.cc/articles/f1-career-wins/</guid>
@@ -137,13 +144,6 @@
     <guid>https://racing.twtools.cc/articles/f1-101-pit-stop-table-reading/</guid>
     <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
     <description>OpenF1 和 Jolpica 的進站欄位各自怎麼定義、兩邊能不能互相替代、空值該怎麼讀：拿 2026 新加坡正賽和 2025 墨西哥城正賽的快照逐筆對照。</description>
-  </item>
-  <item>
-    <title>賽果表的結果差，能直接當成超車數嗎？拿 2025 墨西哥城這一場來讀</title>
-    <link>https://racing.twtools.cc/articles/f1-101-grid-to-finish/</link>
-    <guid>https://racing.twtools.cc/articles/f1-101-grid-to-finish/</guid>
-    <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
-    <description>同樣是 +5，可能是一台車跑過五個人，也可能有多台車先退賽。起點與終點的淨差不是場上超車紀錄。</description>
   </item>
 </channel>
 </rss>

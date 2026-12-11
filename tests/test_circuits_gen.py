@@ -7,6 +7,8 @@
 47 支車隊，其中只有 53 位／11 支有實體頁；把沒頁的也連出去，就是全站最容易量產死連結
 的地方。
 """
+from contextlib import closing
+from unittest.mock import patch
 import importlib.util
 import json
 import pathlib
@@ -50,10 +52,8 @@ def _render_all(target):
         ci.PUB = old
 
 
-def _unraced_madring_con():
-    """2026-09-21 R14 已賽：madring 有了第一場正賽，真實資料裡已沒有「一場都沒跑的賽道」。
-    為了讓「誠實顯示 0、不是被藏起來」這條分支繼續有測試，用記憶體副本把 madring R14 的賽果列刪掉，
-    還原成 R14 前的形狀（不動真實 db）。"""
+def _before_round_con(rnd):
+    """Clone the published data and remove this race's results only, leaving its schedule entry."""
     import sqlite3
     src = fs.connect_db()
     mem = sqlite3.connect(":memory:")
@@ -62,7 +62,7 @@ def _unraced_madring_con():
     finally:
         src.close()
     mem.row_factory = sqlite3.Row
-    mem.execute("DELETE FROM results WHERE season=2026 AND round=14")
+    mem.execute("DELETE FROM results WHERE season=2026 AND round=?", (rnd,))
     return mem
 
 
@@ -163,25 +163,18 @@ class RegistryAndStatGateTests(unittest.TestCase):
             ci.circuit_summary = real
 
     def test_2026_pending_round_is_excluded_from_hosted_count(self):
-        # 2026-09-11 R13 已賽：蒙札不再有待賽場次，樣本推進到巴庫（R15 亞塞拜然站，9/26 才跑）。
-        # 2026-09-27 R15 已賽：樣本再推進到雪邦（R16 巴林站，馬來西亞，10/4 才跑）。
-        # 2026-10-10 R16 已賽：樣本再推進到濱海灣（R17 新加坡站，10/11 才跑）。
-        # 2026-10-12 R17 已賽：樣本再推進到美洲賽道（R18 美國站，10/25 才跑）。
-        # 2026-10-27 R18 已賽：樣本再推進到羅德里格斯兄弟賽道（R19 墨西哥城站，11/1 才跑）。
-        # 2026-11-03 R19 已賽：樣本再推進到 Interlagos（R20 巴西站，11/8 才跑）。
-        # 2026-11-13 R20 已賽：未賽樣本推進至 vegas（R21）。
-        # 2026-11-24 R21 已賽：未賽樣本推進至 losail（R22 卡達站，11/29 才跑）。
-        # 2026-12-01 R22 已賽：未賽樣本推進至 yas_marina（R23 阿布達比站，12/6 才跑）。
-        s = ci.circuit_summary("yas_marina", self.con)
-        scheduled = self.con.execute(
-            "SELECT count(*) FROM races WHERE circuit_id='yas_marina'").fetchone()[0]
-        self.assertEqual(len(s["pending"]), 1)
-        self.assertEqual(s["hosted"]["value"], scheduled - 1)
+        with closing(_before_round_con(23)) as con:
+            summary = ci.circuit_summary("yas_marina", con)
+            scheduled = con.execute(
+                "SELECT count(*) FROM races WHERE circuit_id='yas_marina'").fetchone()[0]
+        self.assertEqual(len(summary["pending"]), 1)
+        self.assertEqual(summary["hosted"]["value"], scheduled - 1)
+        self.assertGreater(summary["hosted"]["value"], 0)
 
     def test_circuit_with_no_race_yet_is_honest_not_empty(self):
         """2026 新賽道（madring）一場都還沒跑：統計是 0，不是被藏起來或假裝有資料。
         2026-09-21 R14 已賽：改用「刪掉 madring R14 賽果」的記憶體副本測這條分支。"""
-        con = _unraced_madring_con()
+        con = _before_round_con(14)
         try:
             s = ci.circuit_summary("madring", con)
         finally:
@@ -262,25 +255,21 @@ class GenerationTests(_Rendered):
             con.close()
 
     def test_pending_round_is_labelled_not_counted(self):
-        # 2026-09-11 R13 已賽：蒙札頁不再有待賽列，樣本推進到巴庫（R15 待賽）。
-        # 2026-09-27 R15 已賽：樣本再推進到雪邦（R16 待賽）。
-        # 2026-10-10 R16 已賽：樣本再推進到濱海灣（R17 新加坡站待賽）。
-        # 2026-10-12 R17 已賽：樣本再推進到美洲賽道（R18 美國站待賽）。
-        # 2026-10-27 R18 已賽：樣本再推進到羅德里格斯兄弟賽道（R19 墨西哥城站待賽）。
-        # 2026-11-03 R19 已賽：樣本再推進到 Interlagos（R20 巴西站待賽）。
-        # 2026-11-13 R20 已賽：未賽樣本推進至 vegas（R21）。
-        # 2026-11-24 R21 已賽：未賽樣本推進至 losail（R22 卡達站待賽）。
-        # 2026-12-01 R22 已賽：未賽樣本推進至 yas_marina（R23 阿布達比站待賽）。
-        html = self.page("yas_marina")
+        with tempfile.TemporaryDirectory() as target, closing(_before_round_con(23)) as con:
+            with patch.object(ci, "PUB", pathlib.Path(target)):
+                ci.gen_circuit("yas_marina", con)
+                path = ci.PUB / "circuits" / ci.circuit_slug("yas_marina") / "index.html"
+                html = path.read_text(encoding="utf-8")
         self.assertIn('<span class="pending">尚未舉行</span>', html)
         self.assertIn("不計入", html)
+        self.assertNotIn('<span class="pending">尚未舉行</span>', self.page("yas_marina"))
 
     def test_no_race_yet_circuit_says_so(self):
         # 2026-09-21 R14 已賽：真實頁已有一場；用記憶體副本渲染「一場都沒跑」的 madring 頁。
         tmp = pathlib.Path(tempfile.mkdtemp())
         old = ci.PUB
         ci.PUB = tmp
-        con = _unraced_madring_con()
+        con = _before_round_con(14)
         try:
             ci.gen_circuit("madring", con)
         finally:
