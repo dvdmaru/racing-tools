@@ -1450,6 +1450,15 @@
       "approved_by": "charlie",
       "approved_at": "2026-12-11T08:54:29+08:00",
       "note": "依 Charlie 11/22 選題台自動上線授權代登。刊登稿經 Claude Opus、Agy Argon 查核與修訂，包含截至台北 12/11 上午的 FIA 文件與 1958–2026 年 F1 官方年度榜重算。完整記錄見 CoWork/Charlie/2026-12-11/topic-desk/racing。"
+    },
+    {
+      "slug": "f1-engine-regulations-history",
+      "article_sha256": "76b08fcce4c95c19b983b48030c422d76c6359d9bd19b51ca01ee36b651ffd86",
+      "facts_sha256": null,
+      "check_report_sha256": null,
+      "approved_by": "Claude Opus + Agy Argon",
+      "approved_at": "2026-12-12T09:58:57+08:00",
+      "note": "2026-12-12 選題台 R1。Claude Opus 與 Agy Argon 全文同版複核通過。末輪隊史連結 Argon PASS、Opus 確認目標正確並要求拿掉半形空格，已照修並比對差異。官方會議決議、年代規章與查核收據在 CoWork/Charlie/2026-12-12/topic-desk/racing/qa/。"
     }
   ]
 }
