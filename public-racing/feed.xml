@@ -6,6 +6,13 @@
   <description>一級方程式積分榜、台北時間賽曆、各站賽果，與規則解析、譯名對照等長青專題。繁體中文。</description>
   <language>zh-Hant</language>
   <item>
+    <title>2030 年 F1 的 V8 和以前有何不同？從 1950 年到現在看引擎規格演變</title>
+    <link>https://racing.twtools.cc/articles/f1-engine-regulations-history/</link>
+    <guid>https://racing.twtools.cc/articles/f1-engine-regulations-history/</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 +0800</pubDate>
+    <description>同樣八缸，2006 年是 2.4 升自然進氣，2030 年是 2.1 升渦輪油電。用兩張表分清排氣量、電動輸出和重量。</description>
+  </item>
+  <item>
     <title>F1 車隊榜季軍只差 1 分：紅牛 485、麥拉倫 484，歷年有多接近？</title>
     <link>https://racing.twtools.cc/articles/f1-constructors-close-finishes/</link>
     <guid>https://racing.twtools.cc/articles/f1-constructors-close-finishes/</guid>
@@ -137,13 +144,6 @@
     <guid>https://racing.twtools.cc/articles/f1-101-qualifying-gap-reading/</guid>
     <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
     <description>本站資料庫的 qualifying 表有 q1、q2、q3 三欄，本文採用的來源沒有這三欄的欄位說明。拿它算差距之前，先固定同一場、同一欄，寫出百分比的分母，空格當缺值、不當零秒。</description>
-  </item>
-  <item>
-    <title>新加坡這張進站表，拆得出車輛靜止了多久嗎？</title>
-    <link>https://racing.twtools.cc/articles/f1-101-pit-stop-table-reading/</link>
-    <guid>https://racing.twtools.cc/articles/f1-101-pit-stop-table-reading/</guid>
-    <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
-    <description>OpenF1 和 Jolpica 的進站欄位各自怎麼定義、兩邊能不能互相替代、空值該怎麼讀：拿 2026 新加坡正賽和 2025 墨西哥城正賽的快照逐筆對照。</description>
   </item>
 </channel>
 </rss>
