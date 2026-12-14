@@ -58,11 +58,12 @@ class TestSisterSiteInterlink(unittest.TestCase):
     # twtools 生態系（不含本站自己）。改名可以改文案，網域不准消失。
     # 2026-09-03 補 health（8/28 上線）與 tender（9/3 上線）——這兩站原本漏列六天／當天，
     # 是害 racing 自己隱形三個月的同一個「清單型設定沒有完工狀態」缺陷再度發作。
+    # 2026-12-14 補 geo（12/10 上線；12/14 量到八站首頁連 geo 都是 0）。
     # 把新站釘進這道 gate，是目前唯一會在漏列時真的紅燈的機制（寫在註解裡攔不住）。
     REQUIRED_HOSTS = {
         "aire.twtools.cc", "tree.twtools.cc", "foootball.twtools.cc",
         "baseball.twtools.cc", "basketball.twtools.cc",
-        "health.twtools.cc", "tender.twtools.cc",
+        "health.twtools.cc", "tender.twtools.cc", "geo.twtools.cc",
         "shhhh.cc", "dvdmaru.com",
     }
 

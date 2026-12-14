@@ -418,6 +418,7 @@ SISTER_SITES = [
     ("籃球數據誌 — NBA・台灣職籃・HBL 戰績與數據", "https://basketball.twtools.cc/"),
     ("健檢數據誌 — 健檢報告上的數字，各機構判準並列", "https://health.twtools.cc/"),
     ("標案雷達 — 網通設備標案查詢、押標金試算與規格預檢", "https://tender.twtools.cc/"),
+    ("AI 能見度健檢 — 免費檢查網站 SEO 與 AI 搜尋能見度", "https://geo.twtools.cc/"),
     ("Shhhh — 專業短網址管理平台", "https://shhhh.cc/"),
     ("dvdmaru — 把事實和敘事分開來看", "https://dvdmaru.com/"),
 ]
