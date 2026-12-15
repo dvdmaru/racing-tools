@@ -1459,6 +1459,15 @@
       "approved_by": "Claude Opus + Agy Argon",
       "approved_at": "2026-12-12T09:58:57+08:00",
       "note": "2026-12-12 選題台 R1。Claude Opus 與 Agy Argon 全文同版複核通過。末輪隊史連結 Argon PASS、Opus 確認目標正確並要求拿掉半形空格，已照修並比對差異。官方會議決議、年代規章與查核收據在 CoWork/Charlie/2026-12-12/topic-desk/racing/qa/。"
+    },
+    {
+      "slug": "ferrari-team-principals",
+      "article_sha256": "1d20b4f6e8cf417000dd6ae121811a600620ede09fc84d99873804eb9e3920e8",
+      "facts_sha256": null,
+      "check_report_sha256": null,
+      "approved_by": "Claude Opus + Agy Argon",
+      "approved_at": "2026-12-15T10:13:05+08:00",
+      "note": "2026-12-15 選題台 R1。F1 官方逐季成績與本站 387 場正賽交叉核對。修正勝率差取位、補 2018 來源後雙席複核通過。收據見 CoWork/Charlie/2026-12-15/topic-desk/racing/qa/。"
     }
   ]
 }

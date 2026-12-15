@@ -6,6 +6,13 @@
   <description>一級方程式積分榜、台北時間賽曆、各站賽果，與規則解析、譯名對照等長青專題。繁體中文。</description>
   <language>zh-Hant</language>
   <item>
+    <title>法拉利歷任領隊戰績怎麼比？瓦瑟 93 站 8 勝，與前任差約 0.07 個百分點</title>
+    <link>https://racing.twtools.cc/articles/ferrari-team-principals/</link>
+    <guid>https://racing.twtools.cc/articles/ferrari-team-principals/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0800</pubDate>
+    <description>從 2008 到 2026 年，把五任領隊帶過的 387 場正賽拆開看。誰贏最多站？誰拿過車隊冠軍？</description>
+  </item>
+  <item>
     <title>2030 年 F1 的 V8 和以前有何不同？從 1950 年到現在看引擎規格演變</title>
     <link>https://racing.twtools.cc/articles/f1-engine-regulations-history/</link>
     <guid>https://racing.twtools.cc/articles/f1-engine-regulations-history/</guid>
@@ -137,13 +144,6 @@
     <guid>https://racing.twtools.cc/articles/f1-101-tyre-stint-chart-reading/</guid>
     <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
     <description>OpenF1 文件稱其為開放原始碼的非官方 F1 資料 API，且不隸屬 Formula 1 companies。把它 2026 新加坡正賽的 stint 紀錄和 pit 紀錄逐人對照，再拿 2025 墨西哥城正賽當對照場：OpenF1 的 Stints 欄位表記了圈段、配方原值與起始胎齡，但沒有磨耗或策略原因欄。</description>
-  </item>
-  <item>
-    <title>一張排位表有 q1、q2、q3 三欄：跨欄相減，算出來的是什麼？</title>
-    <link>https://racing.twtools.cc/articles/f1-101-qualifying-gap-reading/</link>
-    <guid>https://racing.twtools.cc/articles/f1-101-qualifying-gap-reading/</guid>
-    <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
-    <description>本站資料庫的 qualifying 表有 q1、q2、q3 三欄，本文採用的來源沒有這三欄的欄位說明。拿它算差距之前，先固定同一場、同一欄，寫出百分比的分母，空格當缺值、不當零秒。</description>
   </item>
 </channel>
 </rss>
