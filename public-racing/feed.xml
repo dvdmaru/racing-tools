@@ -6,6 +6,13 @@
   <description>一級方程式積分榜、台北時間賽曆、各站賽果，與規則解析、譯名對照等長青專題。繁體中文。</description>
   <language>zh-Hant</language>
   <item>
+    <title>2026 F1 車隊年終分析：法拉利雙車得分更多次，為何輸賓士 191 分？</title>
+    <link>https://racing.twtools.cc/articles/f1-2026-team-points-analysis/</link>
+    <guid>https://racing.twtools.cc/articles/f1-2026-team-points-analysis/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>
+    <description>拆開 23 場正賽和 6 場衝刺賽，看賓士的 736 分、紅牛險勝麥拉倫的 1 分，以及哈斯在巴庫的 6 分。</description>
+  </item>
+  <item>
     <title>法拉利歷任領隊戰績怎麼比？瓦瑟 93 站 8 勝，與前任差約 0.07 個百分點</title>
     <link>https://racing.twtools.cc/articles/ferrari-team-principals/</link>
     <guid>https://racing.twtools.cc/articles/ferrari-team-principals/</guid>
@@ -137,13 +144,6 @@
     <guid>https://racing.twtools.cc/articles/f1-rwanda-african-grand-prix-africa-rounds-1958-1993/</guid>
     <pubDate>Thu, 15 Oct 2026 00:00:00 +0800</pubDate>
     <description>F1 官宣稱盧安達預期 2030 年代初加入賽曆，首場待 Bugesera 新專用賽道完工；1958–1993 年非洲 24 場世界錦標賽中，20 場在同一條卡亞拉米賽道</description>
-  </item>
-  <item>
-    <title>OpenF1 輪胎分段圖：換色的地方，不一定對得上進站紀錄</title>
-    <link>https://racing.twtools.cc/articles/f1-101-tyre-stint-chart-reading/</link>
-    <guid>https://racing.twtools.cc/articles/f1-101-tyre-stint-chart-reading/</guid>
-    <pubDate>Tue, 13 Oct 2026 00:00:00 +0800</pubDate>
-    <description>OpenF1 文件稱其為開放原始碼的非官方 F1 資料 API，且不隸屬 Formula 1 companies。把它 2026 新加坡正賽的 stint 紀錄和 pit 紀錄逐人對照，再拿 2025 墨西哥城正賽當對照場：OpenF1 的 Stints 欄位表記了圈段、配方原值與起始胎齡，但沒有磨耗或策略原因欄。</description>
   </item>
 </channel>
 </rss>

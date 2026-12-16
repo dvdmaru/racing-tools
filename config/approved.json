@@ -1468,6 +1468,15 @@
       "approved_by": "Claude Opus + Agy Argon",
       "approved_at": "2026-12-15T10:13:05+08:00",
       "note": "2026-12-15 選題台 R1。F1 官方逐季成績與本站 387 場正賽交叉核對。修正勝率差取位、補 2018 來源後雙席複核通過。收據見 CoWork/Charlie/2026-12-15/topic-desk/racing/qa/。"
+    },
+    {
+      "slug": "f1-2026-team-points-analysis",
+      "article_sha256": "11ecc62cc5e7e0408a28148a6442faf99ed957770f767e3774f44d99e0f3056b",
+      "facts_sha256": null,
+      "check_report_sha256": "fb815f202d50e27672490237ca379483ef9d7b5d990051023be92af8ef4bb276",
+      "approved_by": "Claude Opus + Agy Argon",
+      "approved_at": "2026-12-16T15:11:51+08:00",
+      "note": "2026 F1 季末專題，雙席同稿查核通過。收據見 CoWork/Charlie/2026-12-16/f1-series/teams/qa/verdict.md。"
     }
   ]
 }
