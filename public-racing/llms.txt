@@ -15,6 +15,7 @@
 
 ## 最新文章
 
+- [2026 F1 車手積分拆解：安東內利的 101 分從哪來？](https://racing.twtools.cc/articles/f1-2026-antonelli-verstappen-points/)（2026-12-17）
 - [2026 F1 車隊年終分析：法拉利雙車得分更多次，為何輸賓士 191 分？](https://racing.twtools.cc/articles/f1-2026-team-points-analysis/)（2026-12-16）
 - [法拉利歷任領隊戰績怎麼比？瓦瑟 93 站 8 勝，與前任差約 0.07 個百分點](https://racing.twtools.cc/articles/ferrari-team-principals/)（2026-12-15）
 - [2030 年 F1 的 V8 和以前有何不同？從 1950 年到現在看引擎規格演變](https://racing.twtools.cc/articles/f1-engine-regulations-history/)（2026-12-12）
@@ -24,7 +25,6 @@
 - [F1 單季勝場榜：安東內利卡達第 10 勝排第幾？](https://racing.twtools.cc/articles/f1-single-season-wins/)（2026-11-30）
 - [F1 前五名最接近的完賽排行：拉斯維加斯 2.927 秒排第幾？](https://racing.twtools.cc/articles/f1-closest-race-finishes/)（2026-11-25）
 - [F1 車隊冠軍最早提前幾站？紅牛與麥拉倫並列 6 站，2026 賓士提前 3 站](https://racing.twtools.cc/articles/f1-constructors-earliest-title-clinches/)（2026-11-22）
-- [F1 連續登台紀錄：維斯塔潘已連 8 場，誰拿過最長的 19 場？](https://racing.twtools.cc/articles/f1-consecutive-podium-streaks/)（2026-11-19）
 
 ## 文章與更新
 
