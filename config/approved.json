@@ -1477,6 +1477,15 @@
       "approved_by": "Claude Opus + Agy Argon",
       "approved_at": "2026-12-16T15:11:51+08:00",
       "note": "2026 F1 季末專題，雙席同稿查核通過。收據見 CoWork/Charlie/2026-12-16/f1-series/teams/qa/verdict.md。"
+    },
+    {
+      "slug": "f1-2026-antonelli-verstappen-points",
+      "article_sha256": "0064c26e65c8984ff87cd9502da8d0b658100537ffad327ed64b3a4a4bb1b356",
+      "facts_sha256": null,
+      "check_report_sha256": "fce6b43116cb587363be46fd19cf7c68b0a88e2850d03dad89fa597acb71fa0c",
+      "approved_by": "Claude Opus + Agy Argon",
+      "approved_at": "2026-12-16T15:12:34+08:00",
+      "note": "2026 F1 季末專題，雙席同稿查核通過。收據見 CoWork/Charlie/2026-12-16/f1-series/drivers/qa/verdict.md。"
     }
   ]
 }
