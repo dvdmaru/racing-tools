@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-labelledby="ttl desc">
+<title id="ttl">一圈兩次回收，電量差和累計回收量不同</title><desc id="desc">以起點為零，先放電三百萬焦耳，再回收三百萬焦耳，重複一次。最高最低差三百萬焦耳，累計回收六百萬焦耳。</desc>
+<rect width="720" height="452" rx="18" fill="#faf1ed"/>
+<g font-family="PingFang TC,Noto Sans TC,sans-serif" fill="#2d2024" font-size="26">
+<text x="32" y="49" font-size="32" font-weight="700">同一圈內的電量變化</text>
+<text x="32" y="92" fill="#625355">相對於起點的電量（MJ）</text>
+<path d="M94 142H671 M94 302H671" stroke="#b6a5a1" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="50" y="151">0</text><text x="30" y="311">−3</text>
+<path fill="none" stroke="#67545a" stroke-width="9" d="M100 142l140 160M380 142l140 160"/>
+<path fill="none" stroke="#bb362b" stroke-width="9" d="M240 302l140-160M520 302l140-160"/>
+<g text-anchor="middle" font-weight="700">
+<text x="155" y="271">放電</text><text x="435" y="271">放電</text>
+<g fill="#a62b23"><text x="271" y="188">回收</text><text x="551" y="188">回收</text></g></g>
+<rect x="25" y="350" width="670" height="76" rx="10" fill="#33262a"/>
+<text x="48" y="398" fill="#fff" font-size="28">電量差 3 MJ</text>
+<text x="326" y="398" fill="#ffd2b7" font-size="28">累積回收 3＋3＝6 MJ</text>
+</g></svg>
