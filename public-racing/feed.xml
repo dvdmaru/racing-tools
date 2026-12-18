@@ -6,6 +6,13 @@
   <description>一級方程式積分榜、台北時間賽曆、各站賽果，與規則解析、譯名對照等長青專題。繁體中文。</description>
   <language>zh-Hant</language>
   <item>
+    <title>2027 年 F1 規則改了什麼？從電力的 375 kW 到正賽的 290 公里</title>
+    <link>https://racing.twtools.cc/articles/f1-2027-power-unit-race-rules/</link>
+    <guid>https://racing.twtools.cc/articles/f1-2027-power-unit-race-rules/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0800</pubDate>
+    <description>動力單元、超車模式與正賽限時，對照 FIA 在 12 月公布的運動及技術規則。</description>
+  </item>
+  <item>
     <title>2026 F1 車手積分拆解：安東內利的 101 分從哪來？</title>
     <link>https://racing.twtools.cc/articles/f1-2026-antonelli-verstappen-points/</link>
     <guid>https://racing.twtools.cc/articles/f1-2026-antonelli-verstappen-points/</guid>
@@ -137,13 +144,6 @@
     <guid>https://racing.twtools.cc/articles/f1-interlagos-sao-paulo-grand-prix-guide/</guid>
     <pubDate>Thu, 22 Oct 2026 00:00:00 +0800</pubDate>
     <description>2026 年聖保羅站沒有衝刺賽；正賽預定台北 11 月 9 日星期一凌晨 1 點開跑。</description>
-  </item>
-  <item>
-    <title>F1 美國站 COTA：歷屆桿位、冠軍與 2026 台北時間</title>
-    <link>https://racing.twtools.cc/articles/f1-cota-us-grand-prix-guide/</link>
-    <guid>https://racing.twtools.cc/articles/f1-cota-us-grand-prix-guide/</guid>
-    <pubDate>Sat, 17 Oct 2026 00:00:00 +0800</pubDate>
-    <description>2026 年美國站沒有 Sprint；安東內利領先 102 分進場，這一站有機會封王。</description>
   </item>
 </channel>
 </rss>

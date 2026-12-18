@@ -1486,6 +1486,15 @@
       "approved_by": "Claude Opus + Agy Argon",
       "approved_at": "2026-12-16T15:12:34+08:00",
       "note": "2026 F1 季末專題，雙席同稿查核通過。收據見 CoWork/Charlie/2026-12-16/f1-series/drivers/qa/verdict.md。"
+    },
+    {
+      "slug": "f1-2027-power-unit-race-rules",
+      "article_sha256": "d3f9e71f2ebccdaa415f9ca8ac375f9e05511102266310a6d743d83a6c52a21e",
+      "facts_sha256": null,
+      "check_report_sha256": "545a473ca1546676d604f043368224df5a6de51e97fd5238829eedd09c72ed3f",
+      "approved_by": "Claude Opus + Agy Argon",
+      "approved_at": "2026-12-16T15:14:18+08:00",
+      "note": "2026 F1 季末專題，雙席同稿查核通過。收據見 CoWork/Charlie/2026-12-16/f1-series/rules/qa/verdict.md。"
     }
   ]
 }
