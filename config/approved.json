@@ -1495,6 +1495,15 @@
       "approved_by": "Claude Opus + Agy Argon",
       "approved_at": "2026-12-16T15:14:18+08:00",
       "note": "2026 F1 季末專題，雙席同稿查核通過。收據見 CoWork/Charlie/2026-12-16/f1-series/rules/qa/verdict.md。"
+    },
+    {
+      "slug": "f1-sprint-calendar-2021-2027",
+      "article_sha256": "a4565e3a751665549ab38e6577486354d1a58ae21f86615f990c730316cf34f6",
+      "facts_sha256": null,
+      "check_report_sha256": null,
+      "approved_by": "Claude Opus + Agy Gemini Neon High",
+      "approved_at": "2026-12-22T10:02:08+08:00",
+      "note": "2026-12-22 選題台 R1。30 場衝刺賽成績與 2027 賽曆、台北時間核對。雙席定稿通過，見 CoWork/Charlie/2026-12-22/topic-desk/racing/qa/r2。"
     }
   ]
 }
