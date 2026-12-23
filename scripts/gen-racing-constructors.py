@@ -174,6 +174,27 @@ def _season_href(cid, slug):
     return href
 
 
+def constructor_drivers(cid, con):
+    """在正賽替這支車隊出賽過、且有生涯頁的車手 [(driver_id, 原文全名)]，最近效力的在前。
+
+    車手頁「效力車隊」的反向端，兩邊讀同一張 results 表，不會一邊有一邊沒有。
+    """
+    return [(r["did"], f'{r["given"] or ""} {r["family"] or ""}'.strip() or r["did"]) for r in con.execute(
+        "SELECT r.driver_id AS did, d.given_name AS given, d.family_name AS family, max(r.season) AS last "
+        "FROM results r LEFT JOIN drivers d ON d.driver_id=r.driver_id "
+        "WHERE r.constructor_id=? GROUP BY r.driver_id ORDER BY last DESC, r.driver_id", (cid,))
+        if r["did"] in gs.DRIVER_PAGE_IDS]
+
+
+def drivers_html(cid, con):
+    links = "".join(f'<a href="/drivers/{rc.driver_slug(did)}/">{esc(gs.zh_driver(did) or name)}</a>'
+                    for did, name in constructor_drivers(cid, con))
+    if not links:
+        return ""
+    return (f'<h2 class="sec-title">效力車手</h2>\n<div class="rel">{links}</div>\n'
+            '<p class="note">只列本站已建車手頁的車手，最近效力的排在前面；不是完整名單。</p>\n')
+
+
 def sports_team_ld(summary, url):
     node = {"@type": "SportsTeam", "name": summary["zh"] or summary["name"],
             "url": url, "sameAs": [summary["meta"]["url"]] if summary["meta"].get("url") else []}
@@ -223,7 +244,7 @@ def gen_constructor(cid, con):
 <h2 class="sec-title">參賽時間軸</h2>
 <p class="note">跑過的賽季填色，車隊世界冠軍年加深紅並加粗。{summary['championships']} 座冠軍：{esc(years)}。</p>
 {timeline}
-{il.team_related_articles_html(cid, esc=esc)}
+{drivers_html(cid, con)}{il.team_related_articles_html(cid, esc=esc)}
 <h2 class="sec-title">方法說明</h2>
 <p class="note">車隊世界錦標賽自 1958 年才設立，1950–57 沒有車隊冠軍制度；勝場以最終名次為第 1 的不重複分站計，
 頒獎台以完賽車次計（一場兩車進前三就是 2 次），參賽場次是不重複且有正賽結果的分站。所有數字都由明細筆數產生。<br>

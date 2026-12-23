@@ -109,7 +109,7 @@ class GeneratedPagesLinkTests(unittest.TestCase):
     def test_every_entity_link_resolves(self):
         if not rc.ENCYCLOPEDIA_PUBLISHED:
             self.skipTest("百科未公開")
-        known = set(rc.read_sitemap_part("drivers")) | set(rc.read_sitemap_part("constructors"))
+        known = {u for kind in ("drivers", "constructors", "circuits") for u in rc.read_sitemap_part(kind)}
         for page in self.PAGES:
             p = rc.PUB / page
             if not p.exists():

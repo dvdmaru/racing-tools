@@ -179,9 +179,9 @@ def subscribe_html(season):
     return ('<div class="cal-sub" id="subscribe"><b>把全季賽程加進手機行事曆</b>：練習、排位、衝刺賽、正賽一次加入，'
             '時間依你的裝置時區顯示（在台灣就是台北時間）；賽程改期時，訂閱的行事曆會自動更新。'
             '<div class="btns">'
-            f'<a href="{webcal}">iPhone／Mac 訂閱</a>'
-            f'<a href="{html_lib.escape(google)}" target="_blank" rel="noopener">Google 日曆訂閱</a>'
-            f'<a href="/calendar/{ics_filename(season)}" download>下載 .ics 檔</a>'
+            f'<a href="{webcal}" data-cal-method="webcal">iPhone／Mac 訂閱</a>'
+            f'<a href="{html_lib.escape(google)}" target="_blank" rel="noopener" data-cal-method="google">Google 日曆訂閱</a>'
+            f'<a href="/calendar/{ics_filename(season)}" download data-cal-method="ics">下載 .ics 檔</a>'
             '</div></div>')
 
 
@@ -272,7 +272,7 @@ def build_cards(races, results_by_round, today):
             f'<div class="cal-card{cls}" id="round-{rnd}" tabindex="-1">'
             f'<div class="cal-rnd">Rd<b>{rnd}</b></div>'
             f'<div><div class="cal-name">{name_html}{badge}</div>'
-            f'<div class="cal-circuit">{rc.circuit_pair(cid, race["Circuit"]["circuitName"])} · '
+            f'<div class="cal-circuit">{rc.entity_link(rc.circuit_pair(cid, race["Circuit"]["circuitName"]), "circuits", cid)} · '
             f'{html_lib.escape(loc.get("locality",""))}, {html_lib.escape(loc.get("country",""))}</div></div>'
             f'<div class="cal-race"><span class="d">正賽（台北時間）</span><b>{race_dt}</b></div>'
             f'<div class="cal-sessions">{session_line(race)}</div>'
