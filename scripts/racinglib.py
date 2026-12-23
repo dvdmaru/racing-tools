@@ -281,6 +281,44 @@ NAV_JS = """
 })();
 """
 
+# ---------- 頁內行為事件（GA4，2026-12-24） ----------
+# 只記「訪客拿到他要的東西」的三個動作；名稱固定，改名＝站群日報的歷史數字斷掉：
+#   switch_standings    切換車手／車隊積分榜（首頁、積分榜頁、賽季總覽）　table=drivers|constructors
+#   view_race_result    在賽果頁展開某一站　round=站次
+#   subscribe_calendar  訂閱或下載賽曆　method=webcal|google|ics
+# 同一次瀏覽、同一個目標只算一次。參數只有上面這幾個列舉值與站次，不帶任何個資。
+# ⚠️ 賽果頁最新一站預設就是展開的，<details open> 載入時瀏覽器自己會發 toggle，
+#    所以聽 summary 的 click（鍵盤 Enter／空白鍵也會觸發），不聽 toggle。
+EVENTS_JS = """
+(function initEvents() {
+  var sent = {};
+  function send(name, key, value) {
+    var id = name + ':' + value, p = {};
+    if (typeof window.gtag !== 'function' || sent[id]) return;
+    sent[id] = true;
+    p[key] = value;
+    window.gtag('event', name, p);
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target.matches('.tabs > input[type="radio"]'))
+      send('switch_standings', 'table', /-con$/.test(e.target.id) ? 'constructors' : 'drivers');
+  });
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('.res-block > summary');
+    if (s && !s.parentNode.open) send('view_race_result', 'round', Number(s.parentNode.id.replace('round-', '')));
+    var a = e.target.closest('[data-cal-method]');
+    if (a) send('subscribe_calendar', 'method', a.getAttribute('data-cal-method'));
+  });
+})();
+"""
+# 頁面主體裡有這些元件才掛，沒有可記動作的頁一個 byte 都不多。
+_EVENT_HOOKS = ('<div class="tabs">', '<details class="res-block"', 'data-cal-method=')
+
+
+def events_script(body: str) -> str:
+    return f"\n<script>{EVENTS_JS}</script>" if any(h in body for h in _EVENT_HOOKS) else ""
+
+
 # body 尾的那一個 <script>：兩個 shell（page_shell 與 build-articles 的文章頁）都注入這一份。
 PAGE_JS = THEME_SWITCH_JS + NAV_JS
 
@@ -776,8 +814,8 @@ def constructor_slug(constructor_id: str) -> str:
 # 不讀 slugs.json 的註冊就直接連：slug 已註冊≠頁面已生成（slugs 是 append-only 註冊表）。
 
 def entity_href(kind: str, entity_id: str) -> str:
-    """kind＝drivers／constructors。百科已公開、slug 已註冊、且頁面在 sitemap part 裡 → 根相對 URL；否則空字串。"""
-    if kind not in ("drivers", "constructors") or not ENCYCLOPEDIA_PUBLISHED or not entity_id:
+    """kind＝drivers／constructors／circuits。百科已公開、slug 已註冊、且頁面在 sitemap part 裡 → 根相對 URL；否則空字串。"""
+    if kind not in ("drivers", "constructors", "circuits") or not ENCYCLOPEDIA_PUBLISHED or not entity_id:
         return ""
     slug = _SLUGS.get(kind, {}).get(entity_id)
     if not slug:
@@ -1190,7 +1228,7 @@ def page_shell(title: str, desc: str, canonical: str, jsonld: str, body: str,
 {body}
 {site_footer_html()}
 </div>
-<script>{PAGE_JS}</script>
+<script>{PAGE_JS}</script>{events_script(body)}
 </body>
 </html>
 """

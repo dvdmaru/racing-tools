@@ -126,22 +126,20 @@ class FingerprintInputTests(unittest.TestCase):
             self.assertNotEqual(before[group], after[group],
                                 f"改 team-zh.json 後 {group} 指紋沒變＝該頁群會靜默 stale")
 
-    def test_driver_zh_edit_does_not_invalidate_constructor_pages(self):
-        """陰性：車隊頁上沒有任何車手名，改 driver-zh.json 不准白刷它。
+    def test_driver_zh_edit_invalidates_every_page_group_that_prints_driver_names(self):
+        """陽性：車手頁、賽道頁（優勝車手）、賽季線、分站頁，以及 2026-12-24 起的車隊頁
+        （「效力車手」區塊）都印車手譯名。
 
-        沒有這一條的話，「把三張表全切進每個頁群」也會讓上面那個陽性測試全綠，
-        代價是每次改一個車手譯名就重生全部車隊頁。
+        原本這條是陰性測試（車隊頁不印車手名，不准因 driver-zh 失效）；區塊加上去之後
+        前提反過來了，照舊鎖著會把「車隊頁印舊譯名」鎖成預期行為。
         """
         sand = self._sandbox_scripts()
         before = regen.compute_fingerprints(self.con)
         self._touch(sand / "driver-zh.json")
         after = regen.compute_fingerprints(self.con)
-        self.assertNotEqual(before["drivers"], after["drivers"])
-        self.assertNotEqual(before["circuits"], after["circuits"])
-        self.assertNotEqual(before["seasons"], after["seasons"],
-                            "賽季總覽印車手名（積分榜、各站冠軍），driver-zh 一改必須失效")
-        self.assertEqual(before["constructors"], after["constructors"],
-                         "車隊頁不印車手名，卻因 driver-zh.json 失效＝白刷")
+        for group in ("drivers", "circuits", "seasons", "rounds", "constructors"):
+            self.assertNotEqual(before[group], after[group],
+                                f"改 driver-zh.json 後 {group} 指紋沒變＝該頁群會靜默 stale")
 
     def test_driver_zh_edit_invalidates_the_season_line(self):
         """陽性：賽季總覽的車手積分榜／各站冠軍、車手分頁、分站頁都印車手譯名，
@@ -180,12 +178,9 @@ class FingerprintInputTests(unittest.TestCase):
             self.assertEqual(before[group], after[group],
                              f"race-zh.json 沒被 {group} 渲染，卻讓它失效＝白刷")
 
-    def test_circuit_zh_edit_invalidates_round_pages_but_not_the_season_line(self):
-        """賽道譯名只有 render_round 印（rc.circuit_pair）；賽季總覽與車手／車隊分頁不印。
-
-        所以 circuit-zh.json 掛在分站頁指紋、不進 _year_slice：進去就等於改一個賽道譯名
-        白刷 415 頁的整條賽季線。陰性那半才是這條測試的重點。
-        """
+    def test_circuit_zh_edit_invalidates_every_page_group_that_prints_circuit_names(self):
+        """賽道譯名印在分站頁、賽道頁，2026-12-24 起也印在賽季總覽的各站冠軍表。
+        車手頁／車隊頁一個賽道名都不印，不准跟著白刷。"""
         sand = self._sandbox_scripts()
         circuit_zh = sand / "circuit-zh.json"
         if not circuit_zh.exists():
@@ -193,12 +188,51 @@ class FingerprintInputTests(unittest.TestCase):
         before = regen.compute_fingerprints(self.con)
         self._touch(circuit_zh)
         after = regen.compute_fingerprints(self.con)
-        for group in ("rounds", "circuits"):
+        for group in ("rounds", "circuits", "seasons"):
             self.assertNotEqual(before[group], after[group],
                                 f"{group} 印賽道名，circuit-zh.json 一改卻沒失效＝靜默 stale")
-        for group in ("seasons", "drivers", "constructors"):
+        for group in ("drivers", "constructors"):
             self.assertEqual(before[group], after[group],
                              f"circuit-zh.json 沒被 {group} 渲染，卻讓它失效＝白刷")
+
+    # ---------- 站內連結的輸入（2026-12-24）----------
+
+    def test_new_neighbour_season_invalidates_only_the_adjacent_subpage_year(self):
+        """新賽季開張 → 去年的子頁要長出「下一季」。本季 db 切片看不到別季，漏切就靜默 stale。"""
+        gs = regen.gs
+        before = regen.compute_fingerprints(self.con)["seasons"]
+        original = gs._season_entities_cached
+        gs._season_entities_cached = lambda y: ({"drivers": frozenset(), "teams": frozenset()}
+                                                if y == gs.LAST_YEAR else original(y))
+        try:
+            after = regen.compute_fingerprints(self.con)["seasons"]
+        finally:
+            gs._season_entities_cached = original
+        changed = {int(y) for y in before if before[y] != after[y]}
+        self.assertIn(gs.LAST_YEAR - 1, changed)
+        self.assertNotIn(1950, changed)
+
+    def test_new_driver_page_invalidates_only_the_seasons_and_teams_he_raced(self):
+        """車手新增生涯頁 → 他跑過的賽季（貢獻表連結）與車隊（效力車手）要重生，其餘不白刷。"""
+        gs = regen.gs
+        raced = {str(r[0]) for r in self.con.execute(
+            "SELECT DISTINCT season FROM results WHERE driver_id='ocon'")}
+        teams = {r[0] for r in self.con.execute(
+            "SELECT DISTINCT constructor_id FROM results WHERE driver_id='ocon'")}
+        before = regen.compute_fingerprints(self.con)
+        mods = {id(m): m for m in (gs, regen.cg.gs)}.values()
+        originals = [(m, m.DRIVER_PAGE_IDS) for m in mods]
+        for m in mods:
+            m.DRIVER_PAGE_IDS = m.DRIVER_PAGE_IDS - {"ocon"}
+        try:
+            after = regen.compute_fingerprints(self.con)
+        finally:
+            for m, ids in originals:
+                m.DRIVER_PAGE_IDS = ids
+        self.assertEqual({y for y in before["seasons"] if before["seasons"][y] != after["seasons"][y]}, raced)
+        self.assertEqual({c for c in before["constructors"]
+                          if before["constructors"][c] != after["constructors"][c]},
+                         teams & set(before["constructors"]))
 
     def test_fingerprints_are_stable_when_nothing_changes(self):
         """陰性基準：什麼都不改，兩次計算必須完全相同（否則上面的陽性斷言毫無意義）。"""

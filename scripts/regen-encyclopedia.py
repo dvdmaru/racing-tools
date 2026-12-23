@@ -170,16 +170,14 @@ def _year_slice(con, year):
     都印車手、車隊與分站三種譯名（gen-racing-seasons.py 的 DRIVER_ZH／TEAM_ZH_BY_ID
     ＋ rc.race_pair／rc.race_zh），改譯名時 db 一個 byte 都不會動，不切就是 415 頁靜默 stale。
 
-    切三張、不切 circuit-zh.json：以生成器實際讀的東西為準逐張查過——
+    四張全切：以生成器實際讀的東西為準逐張查過——
     ・driver-zh.json：`zh_driver()`（積分榜、各站冠軍、退賽明細）→ 切。
     ・team-zh.json：`zh_team()`（車隊榜、車手所屬車隊）→ 切。
     ・race-zh.json：`rc.race_pair()`／`rc.race_zh()`（各站冠軍表、車手／車隊分頁的逐站列）
       → 切。（PR #59 的反向測試曾假設「race-zh 沒有任何百科頁群渲染」，該前提對賽季線
       是錯的：2024 賽季總覽 HTML 裡就有「澳洲站」，本次一併更正該測試。）
-    ・circuit-zh.json：整份 gen-racing-seasons.py 只有 `render_round()` 用 `rc.circuit_pair()`，
-      賽季總覽與兩種分頁一個賽道譯名都不印（實測 2024 總覽 HTML 對 circuit-zh 全表零命中）
-      → **不切**，改在 compute_fingerprints 的分站頁指紋上單獨掛，免得改一個賽道譯名
-      就白刷整條賽季線。
+    ・circuit-zh.json：各站冠軍表 2026-12-24 起印賽道名並連到賽道頁 → 切（在那之前總覽
+      不印賽道名，只掛在分站頁那一層）。
     """
     slc = {}
     for tbl, cols, order in (
@@ -207,7 +205,18 @@ def _year_slice(con, year):
         # 只在進行中賽季加這個鍵，已完成賽季的指紋不動。
         slc["driver_title_clinched"] = fs.driver_title_clinched_json(year)
     slc["season_intro"] = _season_intro_slice(year)
-    slc["zh_sha256"] = _zh_sha256("driver-zh.json", "team-zh.json", "race-zh.json")
+    slc["zh_sha256"] = _zh_sha256("driver-zh.json", "team-zh.json", "race-zh.json", "circuit-zh.json")
+    # 各站冠軍表印的賽道原文名在 circuits 表，不在上面的 races 切片裡
+    slc["circuits"] = [tuple(r) for r in con.execute(
+        "SELECT DISTINCT c.circuit_id, c.name FROM races ra JOIN circuits c ON c.circuit_id=ra.circuit_id "
+        "WHERE ra.season=? ORDER BY c.circuit_id", (year,))]
+    # 子頁的上一季／下一季連結取決於**別的季**有沒有這個實體（例：新賽季開張後，去年的子頁
+    # 要長出「下一季」），本季的 db 切片看不到。
+    dids, cids = gs.season_subpage_entities(year)
+    slc["subpage_neighbors"] = [(kind, eid, *gs.subpage_neighbors(year, kind, eid))
+                                for kind, ids in (("drivers", dids), ("teams", cids)) for eid in ids]
+    # 車手貢獻表連到生涯頁：只切「本季參賽且有生涯頁」的交集，名單新增無關的人不白刷。
+    slc["driver_pages"] = sorted({r[5] for r in slc["results"]} & gs.DRIVER_PAGE_IDS)
     overrides = _season_override_slice(year)
     if overrides:
         slc["standings_overrides"] = overrides
@@ -265,9 +274,10 @@ def _constructor_slice(con, cid):
                   if r[1] == 1 and done.get(r[0]) == "completed"],
         "status": [(year, done.get(year)) for year in sorted({r[0] for r in results})],
         "meta": tuple(meta) if meta else None,
-        # 車隊頁只印車隊自己的譯名（approved_zh → rc.TEAM_ZH → team-zh.json）：
-        # 頁上沒有任何車手名或賽道名，所以只切這一張。
-        "zh_sha256": _zh_sha256("team-zh.json"),
+        # 「效力車手」區塊（2026-12-24）：名單取決於賽果與有生涯頁的車手 roster。
+        "drivers": cg.constructor_drivers(cid, con),
+        # 車隊自己的譯名（team-zh）＋效力車手的譯名（driver-zh）；頁上沒有賽道名、分站名。
+        "zh_sha256": _zh_sha256("team-zh.json", "driver-zh.json"),
     }
 
 
@@ -297,6 +307,8 @@ def _circuit_slice(con, cid):
         "meta": tuple(meta) if meta else None,
         "races": [tuple(r) for r in races],
         "winners": [tuple(r) for r in winners],
+        # 大獎賽名連到分站頁：哪幾場有分站頁由 config 的 round_years 決定，db 看不到。
+        "round_pages": [(r[0], r[1]) for r in races if r[0] in rc.ROUND_YEARS and r[3]],
         "driver_roster_sha256": _file_sha(DRIVER_ROSTER),
         "constructor_roster_sha256": _file_sha(CONSTRUCTOR_ROSTER),
         "zh_sha256": _zh_sha256("circuit-zh.json", "driver-zh.json", "team-zh.json"),
@@ -327,9 +339,8 @@ def compute_fingerprints(con, round_years=None):
     # 沿用同一個 hash 當底，行為與 M7 原本的「季變→_render_one_season 全季重生」一致。
     # round 本身也切進 hash：否則同一季內沒有相關報導的站會算出同一個值，
     # 指紋就不再「識別那一頁」（比對雖仍逐鍵、不會出錯，但一個認不出自己是誰的指紋遲早被誤用）
-    # 分站頁比賽季線多印一種譯名：賽道名（render_round → rc.circuit_pair）。circuit-zh.json
-    # 不進 _year_slice（賽季總覽與車手／車隊分頁都不印賽道名，切進去＝改一個賽道譯名白刷
-    # 整條賽季線），只掛在分站頁這一層。
+    # 賽道譯名（circuit-zh.json）2026-12-24 起已在 _year_slice 裡；這裡保留同一把鍵，分站頁
+    # 自己也印賽道名，不靠上一層順便帶到。
     fp_rounds = {f"{y}/{r}": _h({"round": [y, r], "db": fp_years[str(y)],
                                  "articles": il.round_articles_slice(y, r),
                                  "zh_sha256": _zh_sha256("circuit-zh.json")})

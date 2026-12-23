@@ -83,6 +83,10 @@ FIRST_YEAR, LAST_YEAR = 1950, rc.SEASON  # 1950–2026
 # 車隊賽季子頁 roster 的唯一來源；不再讀 phase0.CONSTRUCTORS。
 CONSTRUCTOR_IDS = json.loads(CONSTRUCTOR_REPORT.read_text(encoding="utf-8"))["coverage"]["expected_constructor_ids"]
 _ADJUDICATED_OVERRIDES = so.load_override_rows(STANDINGS_OVERRIDES)
+# 有生涯頁的車手名單（與 gen-racing-drivers.py／gen-racing-circuits.py 同源，只讀）。
+DRIVER_REPORT = ROOT / "data" / "f1" / "crosscheck-report.json"
+DRIVER_PAGE_IDS = frozenset(
+    json.loads(DRIVER_REPORT.read_text(encoding="utf-8"))["coverage"]["expected_driver_ids"])
 
 # ---------- 譯名解析（誠實 fallback；phase0 8 實體 overlay 在 racinglib 表之上） ----------
 _P0_DRIVER_ZH = {k: v for k, v in p0.ZH.items()
@@ -546,10 +550,61 @@ def _team_subpage_link(cid, name, year, paths):
     return label
 
 
+def _breakdown_driver_link(part, year, paths):
+    """車手貢獻表的車手名：該季有子頁 → 子頁；否則有生涯頁 → 生涯頁；都沒有 → 純文字。"""
+    did = part["driver_id"]
+    label = p0.pair(part["zh"], part["en"])
+    if did in rc._SLUGS.get("drivers", {}):
+        slug = rc.driver_slug(did)
+        if f"seasons/{year}/drivers/{slug}" in paths:
+            return f'<a href="/seasons/{year}/drivers/{slug}/">{label}</a>'
+        if did in DRIVER_PAGE_IDS:
+            return f'<a href="/drivers/{slug}/">{label}</a>'
+    return label
+
+
+# 找上一季／下一季要掃全部賽季，每個子頁都重讀 154 份積分榜太慢 → 依檔案 mtime 快取。
+# mtime 進鍵是因為同一個行程裡 refresh-f1-current 可能剛改過當季積分榜。
+_ENTITY_CACHE = {}
+
+
+def _season_entities_cached(year):
+    files = [RAW / "standings" / f"{kind}-{year}.json" for kind in ("driver", "constructor")]
+    key = (str(RAW), year)
+    stamp = tuple(f.stat().st_mtime_ns if f.exists() else None for f in files)
+    if _ENTITY_CACHE.get(key, (None,))[0] != stamp:
+        dids, cids = season_subpage_entities(year)
+        _ENTITY_CACHE[key] = (stamp, {"drivers": frozenset(dids), "teams": frozenset(cids)})
+    return _ENTITY_CACHE[key][1]
+
+
+def subpage_neighbors(year, kind, eid):
+    """(上一個, 下一個) 該實體有子頁的賽季；沒有就是 None。中間有缺季時跳到最近的一季。
+    kind＝drivers／teams（＝網址那一段）。"""
+    years = [y for y in range(FIRST_YEAR, LAST_YEAR + 1) if eid in _season_entities_cached(y)[kind]]
+    return (max((y for y in years if y < year), default=None),
+            min((y for y in years if y > year), default=None))
+
+
+def _subpage_nav(year, kind, eid, slug):
+    """子頁的上一季／下一季導覽，沿用分站導覽的樣式；兩邊都沒有就不輸出。"""
+    prev_y, next_y = subpage_neighbors(year, kind, eid)
+    if prev_y is None and next_y is None:
+        return ""
+
+    def _cell(y, arrow, side):
+        if y is None:
+            return f'<span class="rn-x rn-{side}"></span>'
+        return (f'<a class="rn-lk rn-{side}" href="/seasons/{y}/{kind}/{slug}/">'
+                f'<span class="rn-dir">{arrow}</span><span>{y} 賽季</span></a>')
+    return (f'<nav class="round-nav" aria-label="賽季導覽">'
+            f'{_cell(prev_y, "← 上一季", "prev")}{_cell(next_y, "下一季 →", "next")}</nav>')
+
+
 # ---------- 各站冠軍列表（round／大獎賽／冠軍車手／車隊；SOURCED，position==1） ----------
 
 def round_winners(year):
-    """回 [{round, race, race_pair_html, wiki, driver, constructor}]，取每站正賽 position==1。"""
+    """回 [{round, race, wiki, circuit, driver, constructor}]，取每站正賽 position==1。"""
     sched = {int(r["round"]): r for r in _schedule(year)}
     out = []
     for rnd in range(1, _season_rounds(year) + 1):
@@ -568,6 +623,7 @@ def round_winners(year):
         out.append({
             "round": rnd, "race": race_name,
             "wiki": sched.get(rnd, {}).get("url", ""),
+            "circuit": sched.get(rnd, {}).get("Circuit") or data.get("Circuit") or {},
             "driver": winner.get("Driver", {}),
             "constructor": winner.get("Constructor", {}),
         })
@@ -591,15 +647,18 @@ def _round_winners_table(year, paths, round_paths=None):
             round_cell = f'R{rnd:02d}'
             race_cell = rp
         drv_link = _drv_subpage_link(w["driver"], year, paths)
-        c = w["constructor"]
+        circ, c = w["circuit"], w["constructor"]
+        circ_id = circ.get("circuitId", "")
+        circ_cell = circuit_link(circ_id, rc.circuit_pair(circ_id, circ.get("circuitName", ""))) if circ else "—"
         team_link = _team_subpage_link(c.get("constructorId", ""), c.get("name", ""), year, paths)
         rows.append(
             f'<tr><td class="rk mono">{round_cell}</td>'
             f'<td class="l">{race_cell}</td>'
+            f'<td class="l">{circ_cell}</td>'
             f'<td class="l nm">{drv_link}</td>'
             f'<td class="l">{team_link}</td></tr>')
     return ('<div class="tbl-scroll"><table class="std-table"><thead><tr>'
-            '<th class="rk">站</th><th class="l">大獎賽</th>'
+            '<th class="rk">站</th><th class="l">大獎賽</th><th class="l">賽道</th>'
             '<th class="l">分站冠軍</th><th class="l">車隊</th>'
             f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
@@ -625,6 +684,7 @@ def driver_season_races(year, did):
                 "pos": res.get("position") or res.get("positionText", ""),
                 "points": res.get("points", "0"),
                 "status": res.get("status", ""),
+                "constructor": res.get("Constructor", {}),
                 "source": f"data/f1/raw/results/{year}-{rnd:02d}.json",
             })
     return out
@@ -1568,7 +1628,7 @@ def render_season(year, round_paths=None):
 {cons_hidden_note}
 
 <h2 class="sec-title">各站冠軍</h2>
-<p class="note">{winners_scope}的分站冠軍車手與車隊。{'<b>站次與大獎賽名可點</b>進入該站分站頁（完整正賽名次、頒獎台、退賽）；' if has_round_pages else ''}<b>紅色可點</b>的名字已建該季子頁——點某位車手／車隊，就進入「以他為主角」的該季視角頁（逐站成績、車手貢獻拆解、退賽）。</p>
+<p class="note">{winners_scope}的分站冠軍車手與車隊。{'<b>站次與大獎賽名可點</b>進入該站分站頁（完整正賽名次、頒獎台、退賽）；' if has_round_pages else ''}賽道名連到該賽道的歷年承辦紀錄；<b>紅色可點</b>的車手、車隊名已建該季子頁——點某位車手／車隊，就進入「以他為主角」的該季視角頁（逐站成績、車手貢獻拆解、退賽）。</p>
 {winners_table}
 
 <h2 class="sec-title">全季退賽圖鑑</h2>
@@ -1719,6 +1779,15 @@ def render_driver_subpage(year, did, round_paths=None):
     else:
         ret_html = '<p class="note">本季<b>無退賽紀錄</b>——每一站皆完賽。</p>'
 
+    # 該季效力車隊（依逐站賽果先後；季中轉隊會有兩隊）→ 有該季車隊子頁就連
+    paths, teams = subpage_paths(year), {}
+    for r in races:
+        c = r["constructor"]
+        if c.get("constructorId"):
+            teams.setdefault(c["constructorId"],
+                             _team_subpage_link(c["constructorId"], c.get("name", ""), year, paths))
+    team_ident = f'\n    <span>車隊 {"、".join(teams.values())}</span>' if teams else ""
+
     ip_tag = '<span class="ip-tag">進行中</span>' if in_progress else ""
     body = f"""{_crumbs(year, name_txt)}
 <div class="ent-hero">
@@ -1726,7 +1795,7 @@ def render_driver_subpage(year, did, round_paths=None):
   <h1 class="ent-h1">{name_disp}<span class="sub-year">　{year}</span>{ip_tag}</h1>
   <div class="ident">
     <span>賽季 <a href="{overview_url}">{year} 總覽</a></span>
-    <span>生涯頁 <a href="{entity_url}">{esc(zh or en)}</a></span>
+    <span>生涯頁 <a href="{entity_url}">{esc(zh or en)}</a></span>{team_ident}
   </div>
 </div>
 {stat_cards}
@@ -1741,6 +1810,7 @@ def render_driver_subpage(year, did, round_paths=None):
 <h2 class="sec-title">退賽紀錄</h2>
 {ret_html}
 
+{_subpage_nav(year, "drivers", did, slug)}
 <p class="note">本頁是「選了 {name_txt}」的 {year} 賽季視角。回到 <a href="{overview_url}">{year} 賽季總覽</a>（中性、含完整積分榜）或前往 <a href="{entity_url}">{esc(zh or en)} 生涯頁</a>。</p>
 """
 
@@ -1793,8 +1863,9 @@ def render_team_subpage(year, cid, round_paths=None):
 
     # 車手貢獻拆解（Σ gate：Σ(車手)==官方車隊積分才顯示；不過就整段隱藏＋誠實註記）
     if brk and brk.get("ok") and brk.get("parts"):
+        sub_paths = subpage_paths(year)
         parts_rows = "".join(
-            f'<tr><td class="l nm">{p0.pair(p["zh"], p["en"])}</td>'
+            f'<tr><td class="l nm">{_breakdown_driver_link(p, year, sub_paths)}</td>'
             f'<td class="std-pts">{_fmt(p["points"])}</td></tr>'
             for p in brk["parts"])
         breakdown_html = (
@@ -1891,6 +1962,7 @@ def render_team_subpage(year, cid, round_paths=None):
 <h2 class="sec-title">退賽紀錄</h2>
 {ret_html}
 
+{_subpage_nav(year, "teams", cid, slug)}
 <p class="note">本頁是「選了 {name_txt}」的 {year} 賽季視角。回到 <a href="{overview_url}">{year} 賽季總覽</a>（中性、含完整積分榜）或前往 <a href="{entity_url}">{esc(zh or name)} 車隊頁</a>。</p>
 """
 

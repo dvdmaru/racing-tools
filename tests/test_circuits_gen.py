@@ -423,6 +423,7 @@ class LinkTargetTests(_Rendered):
             | {f"/drivers/{rc.driver_slug(d)}/" for d in dr.DRIVER_IDS}
             | {f"/constructors/{rc.constructor_slug(c)}/" for c in cg.CONSTRUCTOR_IDS}
             | {f"/circuits/{ci.circuit_slug(c)}/" for c in ci.CIRCUIT_IDS}
+            | {f"/{p}/" for y in rc.ROUND_YEARS for p in gs.round_page_paths(y)}
             | {"/seasons/", "/drivers/", "/constructors/", "/circuits/"})
 
     def test_every_entity_link_points_at_a_page_that_exists(self):

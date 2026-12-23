@@ -139,5 +139,27 @@ function setTheme(t) {
   if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
 })();
 </script>
+<script>
+(function initEvents() {
+  var sent = {};
+  function send(name, key, value) {
+    var id = name + ':' + value, p = {};
+    if (typeof window.gtag !== 'function' || sent[id]) return;
+    sent[id] = true;
+    p[key] = value;
+    window.gtag('event', name, p);
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target.matches('.tabs > input[type="radio"]'))
+      send('switch_standings', 'table', /-con$/.test(e.target.id) ? 'constructors' : 'drivers');
+  });
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest('.res-block > summary');
+    if (s && !s.parentNode.open) send('view_race_result', 'round', Number(s.parentNode.id.replace('round-', '')));
+    var a = e.target.closest('[data-cal-method]');
+    if (a) send('subscribe_calendar', 'method', a.getAttribute('data-cal-method'));
+  });
+})();
+</script>
 </body>
 </html>

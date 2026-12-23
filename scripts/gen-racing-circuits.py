@@ -252,6 +252,13 @@ def season_link(year, label_html):
     return label_html
 
 
+def round_link(year, rnd, label_html):
+    """有分站頁的季（ROUND_YEARS）且該站已有賽果 → 連分站頁；其餘純文字。"""
+    if year in rc.ROUND_YEARS and f"seasons/{year}/rounds/{rnd}" in gs.round_page_paths(year):
+        return f'<a href="/seasons/{year}/rounds/{rnd}/">{label_html}</a>'
+    return label_html
+
+
 def driver_link(did, label_html):
     if did in DRIVER_PAGE_IDS and did in rc._SLUGS.get("drivers", {}):
         return f'<a href="/drivers/{rc.driver_slug(did)}/">{label_html}</a>'
@@ -331,7 +338,7 @@ def hosting_table(summary, con):
                     teams.append(constructor_link(
                         w["constructor_id"], constructor_label(w["constructor_id"], con)))
             team_cell = "、".join(teams) or '<span class="pending">資料源未收錄</span>'
-        rows.append(f'<tr><td class="mono">{season_cell}</td><td>{esc(r["race"])}</td>'
+        rows.append(f'<tr><td class="mono">{season_cell}</td><td>{round_link(r["season"], r["round"], esc(r["race"]))}</td>'
                     f'<td>{drv_cell}</td><td>{team_cell}</td></tr>')
     return ('<div class="tbl-wrap"><table class="std-tbl"><thead><tr><th>賽季</th><th>大獎賽</th>'
             '<th>分站冠軍</th><th>冠軍車隊</th></tr></thead>'
