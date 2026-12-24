@@ -68,7 +68,12 @@
   "Spanish Grand Prix": {
     "zh": "西班牙站（馬德里）",
     "src": "approved-live",
-    "status": "approved"
+    "status": "approved",
+    "before": {
+      "season": 2026,
+      "zh": "西班牙站"
+    },
+    "note": "「（馬德里）」只對 2026 起成立：同季另有巴塞隆納站，要分得出來。之前的西班牙站在巴塞隆納、赫雷斯、哈拉馬等地，一律用 before 的名字（2026-12-24 Charlie：只有 2026 標馬德里）。"
   },
   "Azerbaijan Grand Prix": {
     "zh": "亞塞拜然站",

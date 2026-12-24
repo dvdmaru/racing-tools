@@ -40,7 +40,7 @@ rc = _load("racinglib_cal", "racinglib.py")
 def _race(name, cid="sepang", circuit="Sepang International Circuit"):
     """最小可渲染的賽事物件（欄位對齊 jolpica races.json）。"""
     return {
-        "round": "16", "raceName": name, "date": "2026-10-04", "time": "07:00:00Z",
+        "season": "2026", "round": "16", "raceName": name, "date": "2026-10-04", "time": "07:00:00Z",
         "Circuit": {"circuitId": cid, "circuitName": circuit,
                     "Location": {"locality": "Kuala Lumpur", "country": "Malaysia"}},
     }

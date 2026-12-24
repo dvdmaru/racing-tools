@@ -326,7 +326,8 @@ def round_link_index(year):
                 continue
             if rnd not in built:
                 continue                              # 未完賽／無 results ＝沒有頁 → 不連
-            zh = rc.RACE_ZH.get(row.get("raceName", ""))   # approved-only（_load_zh 已過濾）
+            name = row.get("raceName", "")
+            zh = rc.race_zh(name, year) if name in rc.RACE_ZH else ""   # approved-only（_load_zh 已過濾）
             if zh and len(zh) >= 2:
                 owners.setdefault(zh, set()).add(rnd)
         _CACHE[key] = {zh: (year, next(iter(rnds)))

@@ -80,7 +80,7 @@ def build_blocks(results):
         blocks.append(
             f'<details class="res-block" id="round-{rnd:02d}"{" open" if rnd == last_rnd else ""}>'
             f'<summary><span class="res-rnd">Rd{rnd}</span>'
-            f'<span class="res-name">{rc.race_zh(src["raceName"])}<span class="en">{html_lib.escape(src["raceName"])} · {d}</span></span>'
+            f'<span class="res-name">{rc.race_zh(src["raceName"], src["season"])}<span class="en">{html_lib.escape(src["raceName"])} · {d}</span></span>'
             f'{win}'
             f'</summary><div class="res-body">{body}</div></details>')
     return "\n".join(blocks)
@@ -116,7 +116,7 @@ def main():
     n_done = sum(1 for _, race, _ in results if race)  # sprint-only round 不算完賽
     faq = page_faq(season, n_done)
     latest_rnd, latest_race, latest_sprint = results[-1]
-    latest_name = rc.race_zh((latest_race or latest_sprint)["raceName"])
+    latest_name = rc.race_zh((latest_race or latest_sprint)["raceName"], season)
     latest_note = "" if latest_race else "，衝刺賽果已出、正賽待跑"
     body = (f'<h1 class="pg-h1">F1 {season} 各站賽果</h1>'
             f'<div class="pg-sub">已完賽 <b>{n_done}</b> 站的官方分類（最新：第 {latest_rnd} 站'

@@ -754,6 +754,19 @@ RACE_ZH = _load_zh("race-zh.json")
 CIRCUIT_ZH = _load_zh("circuit-zh.json")
 
 
+def _load_race_zh_before():
+    """同一個賽事名稱、早年要用另一個譯名的條目 → {賽事名稱: (起始賽季, 之前的譯名)}。
+
+    race-zh.json 條目的 `before`＝{"season": 2026, "zh": "西班牙站"}：2026 **以前**的賽季用這個名字。
+    只收 approved 條目，規則同 _load_zh。"""
+    raw = json.loads((ROOT / "scripts" / "race-zh.json").read_text(encoding="utf-8"))
+    return {k: (int(v["before"]["season"]), v["before"]["zh"]) for k, v in raw.items()
+            if isinstance(v, dict) and v.get("status") == "approved" and v.get("before")}
+
+
+RACE_ZH_BEFORE = _load_race_zh_before()
+
+
 _LATIN_TAIL = re.compile(r"[0-9A-Za-z)\]]$")
 
 
@@ -772,7 +785,14 @@ def phrase(head, tail):
     return f"{head} {tail}" if _LATIN_TAIL.search(head) else f"{head}{tail}"
 
 
-def race_zh(name: str) -> str:
+def race_zh(name: str, season) -> str:
+    """賽事譯名；沒有核准譯名就回原文。
+
+    season 刻意是必填：同名賽事的場地會換（Spanish Grand Prix 2026 起在馬德里，之前在別處），
+    給預設值的話，漏傳的那一頁會安靜地印出別年的名字。"""
+    before = RACE_ZH_BEFORE.get(name)
+    if before and int(season) < before[0]:
+        return before[1]
     return RACE_ZH.get(name, name)
 
 
@@ -871,8 +891,8 @@ def circuit_pair(cid: str, fallback: str = "") -> str:
     return f"{zh}{_en(fallback)}" if fallback and fallback != zh else zh
 
 
-def race_pair(name: str) -> str:
-    zh = race_zh(name)
+def race_pair(name: str, season) -> str:
+    zh = race_zh(name, season)
     return f"{zh}{_en(name)}" if name and name != zh else zh
 
 
