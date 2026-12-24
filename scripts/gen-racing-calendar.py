@@ -150,7 +150,7 @@ def build_ics(season, races):
              "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
     for race in races:
         rnd = int(race["round"])
-        name = rc.race_zh(race["raceName"])
+        name = rc.race_zh(race["raceName"], race["season"])
         circuit = rc.circuit_zh(race["Circuit"]["circuitId"], race["Circuit"]["circuitName"])
         for key, zh, dt, minutes in race_sessions(race):
             end = dt + datetime.timedelta(minutes=minutes)
@@ -213,7 +213,7 @@ def next_race_html(race):
         return ""
     rnd = int(race["round"])
     name_en = html_lib.escape(race["raceName"])
-    name_zh = html_lib.escape(rc.race_zh(race["raceName"]))
+    name_zh = html_lib.escape(rc.race_zh(race["raceName"], race["season"]))
     name_html = name_zh if name_zh == name_en else f'{name_zh}<span class="en">{name_en}</span>'
     sessions = [{"n": zh, "t": dt.strftime("%Y-%m-%dT%H:%M:%SZ"), "m": minutes}
                 for _, zh, dt, minutes in race_sessions(race)]
@@ -266,7 +266,7 @@ def build_cards(races, results_by_round, today):
         # 觸發此路徑的賽事名稱（新增賽事名稱進 race-zh.json 前必然經過 pending 階段）。
         # 這裡的守衛與 racinglib.race_pair 同一條規則，只是賽曆頁用自己的 .en 樣式。
         name_en = html_lib.escape(race["raceName"])
-        name_zh = html_lib.escape(rc.race_zh(race["raceName"]))
+        name_zh = html_lib.escape(rc.race_zh(race["raceName"], race["season"]))
         name_html = name_zh if name_zh == name_en else f'{name_zh}<span class="en">{name_en}</span>'
         cards.append(
             f'<div class="cal-card{cls}" id="round-{rnd}" tabindex="-1">'
@@ -364,7 +364,7 @@ def main():
             dt = rc.to_taipei(race["date"], race.get("time"))
             loc = race["Circuit"]["Location"]
             events.append({
-                "@type": "SportsEvent", "name": f'F1 {rc.race_zh(race["raceName"])}',
+                "@type": "SportsEvent", "name": f'F1 {rc.race_zh(race["raceName"], race["season"])}',
                 "startDate": dt.isoformat() if dt else race["date"],
                 "eventStatus": "https://schema.org/EventScheduled",
                 "location": {"@type": "Place",

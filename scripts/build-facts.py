@@ -456,7 +456,7 @@ def build_race_recap(season, rnd):
     nxt = None
     for r in races:
         if int(r.get("round") or 0) == rnd + 1:
-            nxt = {"round": rnd + 1, "zh": rc.race_zh(r.get("raceName", "")),
+            nxt = {"round": rnd + 1, "zh": rc.race_zh(r.get("raceName", ""), season),
                    "en": r.get("raceName", ""), "date": r.get("date", ""),
                    "taipei": rc.taipei_disp(r.get("date", ""), r.get("time", "")),
                    "circuit_zh": rc.circuit_zh((r.get("Circuit") or {}).get("circuitId", "")),
@@ -480,7 +480,7 @@ def build_race_recap(season, rnd):
         "rule_notes": RULE_NOTES,
         "integrity": integrity,
         "race": {
-            "name_zh": rc.race_zh(race.get("raceName", "")),
+            "name_zh": rc.race_zh(race.get("raceName", ""), season),
             "name_en": race.get("raceName", ""),
             "circuit_zh": rc.circuit_zh(cid, circuit.get("circuitName", "")),
             "circuit_en": circuit.get("circuitName", ""),

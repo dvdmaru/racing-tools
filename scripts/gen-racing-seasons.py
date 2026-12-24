@@ -638,7 +638,7 @@ def _round_winners_table(year, paths, round_paths=None):
     rows = []
     for w in winners:
         rnd = w["round"]
-        rp = rc.race_pair(w["race"])
+        rp = rc.race_pair(w["race"], year)
         rpath = f"seasons/{year}/rounds/{rnd}"
         if rpath in round_paths:
             round_cell = f'<a href="/{rpath}/" class="mono">R{rnd:02d}</a>'
@@ -882,7 +882,7 @@ def round_narrative(year, rnd):
         else:
             start = "起跑"
         lap_txt = (f"、完成 {laps} 圈" if start else f"完成 {laps} 圈") if laps else ""
-        lines.append(f"{year} {rc.race_zh(race_name)}由 {wname} {start}{lap_txt}奪下分站冠軍，"
+        lines.append(f"{year} {rc.race_zh(race_name, year)}由 {wname} {start}{lap_txt}奪下分站冠軍，"
                      f"單場進帳 {pts} 分。{grid_note}")
     pod = round_podium(year, rnd)
     if pod[1] is not None and pod[2] is not None:
@@ -1718,7 +1718,7 @@ def render_driver_subpage(year, did, round_paths=None):
     # 逐站成績表（round／大獎賽／發車位／完賽名次／積分／status 原文）
     rrows = []
     for r in races:
-        rp = rc.race_pair(r["race"])
+        rp = rc.race_pair(r["race"], year)
         rpath = f'seasons/{year}/rounds/{r["round"]}'
         rnd_cell = (f'<a href="/{rpath}/">R{r["round"]:02d}</a>'
                     if rpath in round_paths else f'R{r["round"]:02d}')
@@ -1770,7 +1770,7 @@ def render_driver_subpage(year, did, round_paths=None):
     if rets:
         ret_items = "".join(
             f'<li title="來源檔：{esc(d["source"])}"><span class="mono">R{d["round"]:02d}</span> '
-            f'{esc(rc.race_zh(d["race"]) if rc.race_zh(d["race"]) != d["race"] else d["race"])} · '
+            f'{esc(rc.race_zh(d["race"], year))} · '
             f'<span class="rt-status">{esc(d["status"])}</span></li>'
             for d in rets)
         ret_html = (f'<p class="note">本季共 <b>{len(rets)}</b> 站未完賽，'
@@ -1894,7 +1894,7 @@ def render_team_subpage(year, cid, round_paths=None):
                     if rpath in round_paths else f'R{r["round"]:02d}')
         trows.append(
             f'<tr><td class="rk mono">{rnd_cell}</td>'
-            f'<td class="l">{rc.race_pair(r["race"])}</td>'
+            f'<td class="l">{rc.race_pair(r["race"], year)}</td>'
             f'<td class="std-pts">{_fmt(r["points"])}</td>'
             f'<td class="l brk-txt">{contrib or "—"}</td></tr>')
     scope_word = "目前逐站" if in_progress else "全季逐站"
@@ -1930,7 +1930,7 @@ def render_team_subpage(year, cid, round_paths=None):
     if rets:
         ret_items = "".join(
             f'<li title="來源檔：{esc(d["source"])}"><span class="mono">R{d["round"]:02d}</span> '
-            f'{esc(rc.race_zh(d["race"]) if rc.race_zh(d["race"]) != d["race"] else d["race"])} · '
+            f'{esc(rc.race_zh(d["race"], year))} · '
             f'{esc(d["driver"])} · <span class="rt-status">{esc(d["status"])}</span></li>'
             for d in rets)
         ret_html = (f'<p class="note">本季旗下車手共 <b>{len(rets)}</b> 人次未完賽，'
@@ -2098,7 +2098,7 @@ def _round_nav(year, rnd):
     def _cell(rn, arrow, side):
         if rn is None:
             return f'<span class="rn-x rn-{side}"></span>'
-        nm = rc.race_zh(sched.get(rn, {}).get("raceName", f"Round {rn}"))
+        nm = rc.race_zh(sched.get(rn, {}).get("raceName", f"Round {rn}"), year)
         return (f'<a class="rn-lk rn-{side}" href="/seasons/{year}/rounds/{rn}/">'
                 f'<span class="rn-dir">{arrow}</span>'
                 f'<span class="rn-r mono">R{rn:02d}</span> {esc(nm)}</a>')
@@ -2125,7 +2125,7 @@ def render_round(year, rnd, round_paths=None, sub_paths=None):
 
     canonical = f"{BASE}/seasons/{year}/rounds/{rnd}/"
     overview_url = f"{BASE}/seasons/{year}/"
-    race_disp = rc.race_pair(race_name)
+    race_disp = rc.race_pair(race_name, year)
     circ_disp = rc.circuit_pair(circ.get("circuitId", ""), circ.get("circuitName", "")) if circ else ""
 
     winner = next((r for r in results if (r.get("positionText") or r.get("position")) == "1"), None)
@@ -2214,15 +2214,15 @@ def render_round(year, rnd, round_paths=None, sub_paths=None):
                              (f"{year} 賽季", overview_url), (f"R{rnd:02d}", canonical)])]
         + events)
     win_txt = f"{w_name_txt} 奪冠，" if w_name_txt else ""
-    desc = (f"{year} {rc.race_zh(race_name)}（第 {rnd} 站）正賽完整名次、頒獎台、"
+    desc = (f"{year} {rc.race_zh(race_name, year)}（第 {rnd} 站）正賽完整名次、頒獎台、"
             f"{'衝刺賽、' if sprint_html else ''}退賽名單與賽況速寫，{win_txt}每個數字可回溯官方賽果。")
-    html = rc.page_shell(f"{year} {rc.race_zh(race_name)}｜第 {rnd} 站賽果",
+    html = rc.page_shell(f"{year} {rc.race_zh(race_name, year)}｜第 {rnd} 站賽果",
                          desc, canonical, jsonld, body,
                          active="seasons", extra_css=p0.ENTITY_CSS + SEASON_CSS)
     out = PUB / "seasons" / str(year) / "rounds" / str(rnd)
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
-    print(f"  ✓ /seasons/{year}/rounds/{rnd}/　{rc.race_zh(race_name)} · "
+    print(f"  ✓ /seasons/{year}/rounds/{rnd}/　{rc.race_zh(race_name, year)} · "
           f"{len(results)} 車 · {len(rets)} 退賽{' · sprint' if sprint_html else ''}")
     return canonical
 

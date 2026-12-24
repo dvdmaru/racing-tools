@@ -541,7 +541,7 @@ def _next_race_chip(season=rc.SEASON, today=None):
         if rnd not in results and d >= today:
             when = rc.taipei_disp(race["date"], race.get("time"))
             sprint = "（衝刺賽週末）" if "Sprint" in race else ""
-            name = html_lib.escape(rc.race_zh(race["raceName"]))
+            name = html_lib.escape(rc.race_zh(race["raceName"], season))
             original = html_lib.escape(race["raceName"])
             english = f'<div class="en">{original}</div>' if name != original else ""
             return (f'<div class="next-race"><span class="round">下一站 · ROUND {rnd:02d}{sprint}</span>'
@@ -567,7 +567,7 @@ def _latest_podium(season=rc.SEASON):
         cards += (f'<div class="podium-card"><div class="pos">P{res["position"]}</div>'
                   f'<div class="who">{rc.entity_link(rc.driver_pair(res["Driver"]), "drivers", res["Driver"].get("driverId", ""))}</div>'
                   f'<div class="team">{rc.entity_link(rc.team_pair(res["Constructor"]["name"]), "constructors", res["Constructor"].get("constructorId", ""))}</div></div>')
-    name = rc.race_zh((race or sprint)["raceName"])
+    name = rc.race_zh((race or sprint)["raceName"], season)
     return ('<div class="rc-sec"><h2>最新賽果</h2>'
             '<span class="ln"></span>'
             '<a class="tg" href="/results/" style="text-decoration:none">全部賽果 →</a></div>'

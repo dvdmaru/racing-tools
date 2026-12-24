@@ -84,7 +84,7 @@ def main():
     race_name = ""
     for r, race, _ in results:
         if r == rnd and race:  # race=None＝sprint-only round，不會等於 data_through_round，但保險
-            race_name = rc.race_zh(race["raceName"])
+            race_name = rc.race_zh(race["raceName"], season)
 
     canonical = f"{rc.BASE}/standings/"
     tabs = rc.tabgroup("st", [

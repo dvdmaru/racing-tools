@@ -124,7 +124,7 @@ class RoundLinkIndexTests(unittest.TestCase):
 
     def test_every_token_is_an_approved_translation(self):
         """只認 race-zh.json 的 approved 值，不自譯、不截短。"""
-        approved = set(rc.RACE_ZH.values())
+        approved = set(rc.RACE_ZH.values()) | {zh for _, zh in rc.RACE_ZH_BEFORE.values()}
         for year in (2002, 2026):
             for token in il.round_link_index(year):
                 self.assertIn(token, approved, f"{token} 不是已核准站名")
