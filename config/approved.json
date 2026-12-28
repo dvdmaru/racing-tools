@@ -787,12 +787,12 @@
     },
     {
       "slug": "f1-101-sprint-weekend",
-      "article_sha256": "562f79162cf82ed00802f016f1789ba94e0d649e1473826fdb498a7281945d6c",
+      "article_sha256": "0e1e65b43ae238236c2bb7722e84a7953cff525cc45bd64a68d888d69cc6fbda",
       "facts_sha256": null,
-      "check_report_sha256": null,
+      "check_report_sha256": "d263aa942ca59380a92cfc324f5d2ea4023c719855d968a649d045a02abb1580",
       "approved_by": "charlie",
-      "approved_at": "2026-09-26T11:46:36+08:00",
-      "note": "F1 新手村第三批（10 篇之一）。Charlie 2026-09-26 指示「第三批，Conductor 模式」（篇目由指揮位擬定並標為猜的，見桌檔）。流程：Claude 研究席（讀本機 FIA 2026 規章純文字＋官方頁）建事實包→Claude 查核棒逐條回原文核對（網頁引文用 curl 抓原頁、不經摘要模型；研究席有錯：條號、引文被改寫、把 2027 條款當現行、PDF 連字使 grep 漏抓，皆已更正）→缺口補查→寫手只准用標 ✅／✏️改 的條目→agy 異源審稿（R1）＋Terra 異源審稿（R1）＋DeepSeek 冷讀席（只讀公開成品）→Claude 合併修正棒逐條回原文驗證再改（審稿席建議有被駁回或改寫者，全文主動掃描同型過強說法）→圖片以 headless Chrome 手機寬實渲染逐張目視。Terra 異源複核（第二席）：R1 全 10 篇（3 篇判 FAIL）、R2 全 10 篇（僅 sprint-weekend 有 2 個 BLOCKER，為修正輪自己引進）、R3 對其後修正過的 9 篇（僅 pu-allocation 有 2 個 BLOCKER，為規章原有限定詞漏寫）、R4 對 pu-allocation、classification、listed-parts 三篇，R4 零 BLOCKER。最後一版未再經 Terra 複審的範圍：sprint-weekend、parc-ferme、brakes、super-licence 的 R3 意見修正；以及 R4 之後的小修（pu-allocation 12 個月限定措辭與圖、classification 的 NC 說明與保證金、listed-parts 的 FOSCL 條件、sprint-weekend 副標、parc-ferme H2）；stewards、track-limits、driver-safety 的最終版即為被 Terra 判 PASS 的版本。桌檔與事實包：CoWork/roundtable/2026-09-25-racing-newbie-village/。核准者為 Charlie（PR 合併前需他本人授權）；本欄簽核依 Charlie 對本批的明示指示，由指揮位代為登錄，先例同第一、二批。 【2026-11-07 舊文 next30 發布】Charlie 於30篇定稿交付後明示「發佈」，授權本批重簽、建置、合併與部署。原生Codex獨立查核30篇ready、32項修正結案；非Claude查核或異源盲測。逐篇最終SHA對版通過，SVG文字及遙測封面指定勘誤見CoWork/Charlie/2026-11-07/racing-restyle-next30/harness/reviews。保留歷史approved_at、approved_by、facts與check_report。"
+      "approved_at": "2026-12-28T23:09:02+08:00",
+      "note": "F1 新手村第三批（10 篇之一）。Charlie 2026-09-26 指示「第三批，Conductor 模式」（篇目由指揮位擬定並標為猜的，見桌檔）。流程：Claude 研究席（讀本機 FIA 2026 規章純文字＋官方頁）建事實包→Claude 查核棒逐條回原文核對（網頁引文用 curl 抓原頁、不經摘要模型；研究席有錯：條號、引文被改寫、把 2027 條款當現行、PDF 連字使 grep 漏抓，皆已更正）→缺口補查→寫手只准用標 ✅／✏️改 的條目→agy 異源審稿（R1）＋Terra 異源審稿（R1）＋DeepSeek 冷讀席（只讀公開成品）→Claude 合併修正棒逐條回原文驗證再改（審稿席建議有被駁回或改寫者，全文主動掃描同型過強說法）→圖片以 headless Chrome 手機寬實渲染逐張目視。Terra 異源複核（第二席）：R1 全 10 篇（3 篇判 FAIL）、R2 全 10 篇（僅 sprint-weekend 有 2 個 BLOCKER，為修正輪自己引進）、R3 對其後修正過的 9 篇（僅 pu-allocation 有 2 個 BLOCKER，為規章原有限定詞漏寫）、R4 對 pu-allocation、classification、listed-parts 三篇，R4 零 BLOCKER。最後一版未再經 Terra 複審的範圍：sprint-weekend、parc-ferme、brakes、super-licence 的 R3 意見修正；以及 R4 之後的小修（pu-allocation 12 個月限定措辭與圖、classification 的 NC 說明與保證金、listed-parts 的 FOSCL 條件、sprint-weekend 副標、parc-ferme H2）；stewards、track-limits、driver-safety 的最終版即為被 Terra 判 PASS 的版本。桌檔與事實包：CoWork/roundtable/2026-09-25-racing-newbie-village/。核准者為 Charlie（PR 合併前需他本人授權）；本欄簽核依 Charlie 對本批的明示指示，由指揮位代為登錄，先例同第一、二批。 【2026-11-07 舊文 next30 發布】Charlie 於30篇定稿交付後明示「發佈」，授權本批重簽、建置、合併與部署。原生Codex獨立查核30篇ready、32項修正結案；非Claude查核或異源盲測。逐篇最終SHA對版通過，SVG文字及遙測封面指定勘誤見CoWork/Charlie/2026-11-07/racing-restyle-next30/harness/reviews。保留歷史approved_at、approved_by、facts與check_report。｜2026-12-28 重簽：Charlie「racing #177 放行」。標題改問句、開頭加重點整理一節、常見問題加兩則、資料來源補 2027 賽曆公告；原有正文未動。新增內容只取自站上已核准的本文、衝刺賽曆、積分篇，Agy（Gemini Neon）對這三篇查一輪（未上網），提一條已改；查核報告 SHA 如本欄。"
     },
     {
       "slug": "f1-101-track-limits",
