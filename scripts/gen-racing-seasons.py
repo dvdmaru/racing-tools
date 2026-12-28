@@ -1179,7 +1179,7 @@ def render_index(built_years=None):
                           item_list])
     desc = (f"一級方程式 {FIRST_YEAR}–{LAST_YEAR} 歷屆賽季車手與車隊世界冠軍、分站數索引，"
             "台灣慣用繁中譯名＋原文對照。")
-    html = rc.page_shell("歷屆一級方程式賽季總覽", desc, canonical, jsonld, body,
+    html = rc.page_shell("歷屆 F1 一級方程式賽季總覽", desc, canonical, jsonld, body,
                          active="seasons", extra_css=p0.ENTITY_CSS + SEASON_CSS + RETIREMENT_ERAS_CSS)
     out = PUB / "seasons"
     out.mkdir(parents=True, exist_ok=True)
@@ -1640,7 +1640,7 @@ def render_season(year, round_paths=None):
 """
 
     coll = {"@type": "CollectionPage", "@id": f"{canonical}#page", "url": canonical,
-            "name": f"{year} 一級方程式賽季總覽", "inLanguage": "zh-Hant",
+            "name": f"{year} F1 一級方程式賽季總覽", "inLanguage": "zh-Hant",
             "isPartOf": {"@id": f"{BASE}/#website"}}
     jsonld = rc.graph_ld(
         [rc.org_node(), rc.website_node(), coll,
@@ -1648,9 +1648,9 @@ def render_season(year, round_paths=None):
                              (f"{year} 賽季", canonical)])]
         + _race_event_nodes(year, sched, canonical))
     gap_txt = ("目前領先第二名 " if in_progress else "對第二名分差 ") + f"{_fmt(gap)} 分"
-    desc = (f"{year} 一級方程式賽季總覽：車手" + ("與車隊" if has_cons else "") + "積分榜、前三名"
+    desc = (f"{year} F1 一級方程式賽季總覽：車手" + ("與車隊" if has_cons else "") + "積分榜、前三名"
             f"累計積分對決、{gap_txt}與全季退賽圖鑑，每個數字可回溯官方來源。")
-    html = rc.page_shell(f"{year} 一級方程式賽季總覽", desc, canonical, jsonld, body,
+    html = rc.page_shell(f"{year} F1 一級方程式賽季總覽", desc, canonical, jsonld, body,
                          active="seasons", extra_css=p0.ENTITY_CSS + SEASON_CSS)
     out = PUB / "seasons" / str(year)
     out.mkdir(parents=True, exist_ok=True)

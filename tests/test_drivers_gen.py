@@ -438,6 +438,11 @@ class TranslationFallbackTests(unittest.TestCase):
         self.assertIn("<title>Rubens Barrichello 生涯數據", h)
         self.assertNotIn("Rubens Barrichello生涯數據", h)
 
+    def test_translated_driver_title_carries_original_name_and_f1(self):
+        # 2026-12-28：有核准譯名的車手，title 同時帶原文姓名與「F1」，
+        # 讓打英文名或「F1」搜尋的人對得上；無譯名的寫法不變（見上一條）。
+        self.assertIn("<title>路易斯・漢米爾頓 Lewis Hamilton F1 生涯數據", self.pages["hamilton"])
+
     def test_all_champions_have_approved_translation(self):
         # M6 回填後：35 位冠軍全數具 approved 譯名（誠實 fallback 不再由任何冠軍頁觸發）。
         missing = [c for c in dr.CHAMPION_IDS if dr.resolve_zh(c) is None]

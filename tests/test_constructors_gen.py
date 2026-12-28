@@ -203,6 +203,15 @@ class GenerationTests(unittest.TestCase):
         finally:
             con.close()
 
+    def test_titles_carry_original_name_and_f1(self):
+        # 2026-12-28：有中文譯名的車隊，title 同時帶原文隊名與「F1」；原文已含 F1 的不重複；
+        # 「譯名」就是原文的（Alpine）維持舊寫法。
+        def title(slug):
+            return (self.tmp / "constructors" / slug / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>麥拉倫 McLaren F1 車隊生涯數據", title("mclaren"))
+        self.assertIn("<title>哈斯 Haas F1 Team 車隊生涯數據", title("haas"))
+        self.assertIn("<title>Alpine 車隊生涯數據", title("alpine"))
+
     def test_two_runs_byte_identical(self):
         other = pathlib.Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, other)

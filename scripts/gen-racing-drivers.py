@@ -408,7 +408,12 @@ def gen_driver(did, con):
     # 「Yuki Tsunoda生涯數據」（2026-08-24 線上實例：/drivers/tsunoda/）。
     # og:title 由 page_shell 取用同一個 title，修這裡三處一起好。
     disp = zh or name_full
-    title = rc.phrase(disp, "生涯數據")
+    # 有核准譯名時，標題同時帶原文姓名與「F1」（2026-12-28，理由同車隊頁）；
+    # 沒有譯名的維持原寫法。
+    if zh and any("\u4e00" <= ch <= "\u9fff" for ch in zh):
+        title = f"{zh} {name_full} F1 生涯數據"
+    else:
+        title = rc.phrase(disp, "生涯數據")
     desc = rc.phrase(disp, "的世界冠軍、分站冠軍、頒獎台與參賽場次，每個數字可回溯官方來源。")
     write_page(["drivers", slug], title, desc, ld, body)
     return s
