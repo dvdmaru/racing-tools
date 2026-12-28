@@ -1540,6 +1540,24 @@
       "check_report_sha256": "f9955806407836a9f9de4f70fdb609b92b903f6cc4061357369cc44b0c4132ba",
       "approved_by": "charlie",
       "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-28；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
+    },
+    {
+      "slug": "lihpao-racing-park-karting-track-guide",
+      "approved_at": "2026-12-28T17:59:05+08:00",
+      "article_sha256": "43ebd71691e7dd159398e4fc058f101b36cde7944035040dd54b6db726e4e321",
+      "facts_sha256": null,
+      "check_report_sha256": "a8e6ef58c1e3930b0865c245bb1c3b18f7c4024519696060b1e4d206a6de4b25",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #173 放行，今天就上」。產稿 Codex，事實查核 Agy（Gemini Neon）兩輪、只對事實表未上網（查核桌 2026-12-28-racing-tracks-batch2）。價格與營業時間為 2026-12-28 查到的資料。"
+    },
+    {
+      "slug": "taiwan-karting-racing-tracks-list",
+      "approved_at": "2026-12-28T17:59:05+08:00",
+      "article_sha256": "6b9c2836e1966fc680e0262857095ad415c87f27debc0c622d63fdb17d856599",
+      "facts_sha256": null,
+      "check_report_sha256": "2684bbe7bbcf77fdab877fbb4e417778d20cf3d9034098f1318b98fb4fd226a6",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #173 放行，今天就上」。產稿 Codex，事實查核 Agy（Gemini Neon）兩輪、只對事實表未上網（查核桌 2026-12-28-racing-tracks-batch2）。價格與營業時間為 2026-12-28 查到的資料。"
     }
   ]
 }
