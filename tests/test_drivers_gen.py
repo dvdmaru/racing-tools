@@ -434,13 +434,16 @@ class TranslationFallbackTests(unittest.TestCase):
         # 2026-08-24：原文與後面的中文之間要有盤古之白（站規），本斷言隨之從
         # 「Barrichello生涯數據」改為「Barrichello 生涯數據」——守的東西沒變
         # （title 仍是原文、沒有被自翻），變的只是組字留白。
+        # 2026-12-28：無譯名的 title 也補「F1」（「Rubens Barrichello F1 生涯數據」），
+        # 守的東西一樣：title 是原文、沒有自翻、羅馬字與中文之間有空白。
         h = self.untr_html
-        self.assertIn("<title>Rubens Barrichello 生涯數據", h)
+        self.assertIn("<title>Rubens Barrichello F1 生涯數據", h)
         self.assertNotIn("Rubens Barrichello生涯數據", h)
+        self.assertNotIn("F1生涯數據", h)
 
     def test_translated_driver_title_carries_original_name_and_f1(self):
         # 2026-12-28：有核准譯名的車手，title 同時帶原文姓名與「F1」，
-        # 讓打英文名或「F1」搜尋的人對得上；無譯名的寫法不變（見上一條）。
+        # 讓打英文名或「F1」搜尋的人對得上；無譯名的不重複原文、只補「F1」（見上一條）。
         self.assertIn("<title>路易斯・漢米爾頓 Lewis Hamilton F1 生涯數據", self.pages["hamilton"])
 
     def test_all_champions_have_approved_translation(self):
