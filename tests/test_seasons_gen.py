@@ -380,6 +380,10 @@ class OverviewFullFieldTests(unittest.TestCase):
         for w in winners:
             self.assertIn(f'R{w["round"]:02d}', self.html)
 
+    def test_overview_title_names_f1(self):
+        # 2026-12-28：賽季總覽的 title 原本整個沒有「F1」，搜尋「2026 F1」對不上。
+        self.assertIn("<title>2002 F1 一級方程式賽季總覽", self.html)
+
     def test_overview_is_neutral_labeled(self):
         self.assertIn("中性總覽", self.html)
 
