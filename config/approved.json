@@ -1522,6 +1522,24 @@
       "approved_by": "Claude Opus + Agy Gemini Neon High",
       "approved_at": "2026-12-28T10:28:22+08:00",
       "note": "2026-12-28 選題台 R1 第一輪雙 PASS，核對 24 站賽曆、正賽台北時間與兩季進出。"
+    },
+    {
+      "slug": "f1-taiwan-live-broadcast-guide",
+      "approved_at": "2026-12-28T14:48:39+08:00",
+      "article_sha256": "f96c41b0e786755b618b2bb5b1534dcd4f1c54148d693eb2167faa3504de2002",
+      "facts_sha256": null,
+      "check_report_sha256": "36c50bc08459c92d082cbe3e420838f09e6f9a14eb4381a8b55b703dfbc808ea",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-28；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
+    },
+    {
+      "slug": "f1-tickets-how-to-buy",
+      "approved_at": "2026-12-28T14:48:39+08:00",
+      "article_sha256": "5979cb8cb24259cce56402511d8ab0eb566f6f419016b05ddca082a494067be5",
+      "facts_sha256": null,
+      "check_report_sha256": "f9955806407836a9f9de4f70fdb609b92b903f6cc4061357369cc44b0c4132ba",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-28；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
     }
   ]
 }
