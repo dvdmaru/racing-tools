@@ -1513,6 +1513,15 @@
       "approved_by": "Claude Opus + Agy Gemini Neon High",
       "approved_at": "2026-12-25T10:30:07+08:00",
       "note": "2026-12-25 選題台 R1，FIA 名單與阿布達比收官站逐車比對。第二輪同版雙席通過。"
+    },
+    {
+      "slug": "f1-2027-calendar-taipei",
+      "article_sha256": "77e3bd2130649bf65854a04c8c55540db2e2c6a4ccc1145b4813df5884f01641",
+      "facts_sha256": null,
+      "check_report_sha256": "0be6f2e38b8d9491d837ab4c6e2039f015651ad013d79f02a776edae3b49450d",
+      "approved_by": "Claude Opus + Agy Gemini Neon High",
+      "approved_at": "2026-12-28T10:28:22+08:00",
+      "note": "2026-12-28 選題台 R1 第一輪雙 PASS，核對 24 站賽曆、正賽台北時間與兩季進出。"
     }
   ]
 }
