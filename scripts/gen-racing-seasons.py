@@ -1828,7 +1828,7 @@ def render_driver_subpage(year, did, round_paths=None):
                              (f"{year} 賽季", overview_url), (name_txt, canonical)])])
     desc = (f"{name_txt} 在 {year} 一級方程式賽季的逐站成績（發車位、完賽名次、積分）、"
             f"季末數據（{n_wins} 勝、{n_pod} 頒獎台）與退賽紀錄，每個數字可回溯官方賽果。")
-    html = rc.page_shell(f"{name_txt}｜{year} 賽季成績", desc, canonical, jsonld, body,
+    html = rc.page_shell(f"{name_txt}｜{year} F1 賽季成績", desc, canonical, jsonld, body,
                          active="seasons", extra_css=p0.ENTITY_CSS + SEASON_CSS)
     out = PUB / "seasons" / str(year) / "drivers" / slug
     out.mkdir(parents=True, exist_ok=True)
@@ -1980,7 +1980,7 @@ def render_team_subpage(year, cid, round_paths=None):
                              (f"{year} 賽季", overview_url), (name_txt, canonical)])])
     desc = (f"{name_txt} 在 {year} 一級方程式賽季的車手貢獻拆解（Σ 恰等官方車隊積分 {_fmt(official)} 分）、"
             f"逐站積分與退賽紀錄，每個數字可回溯官方賽果。")
-    html = rc.page_shell(f"{name_txt}｜{year} 賽季", desc, canonical, jsonld, body,
+    html = rc.page_shell(f"{name_txt}｜{year} F1 賽季", desc, canonical, jsonld, body,
                          active="seasons", extra_css=p0.ENTITY_CSS + SEASON_CSS)
     out = PUB / "seasons" / str(year) / "teams" / slug
     out.mkdir(parents=True, exist_ok=True)
@@ -2216,7 +2216,7 @@ def render_round(year, rnd, round_paths=None, sub_paths=None):
     win_txt = f"{w_name_txt} 奪冠，" if w_name_txt else ""
     desc = (f"{year} {rc.race_zh(race_name, year)}（第 {rnd} 站）正賽完整名次、頒獎台、"
             f"{'衝刺賽、' if sprint_html else ''}退賽名單與賽況速寫，{win_txt}每個數字可回溯官方賽果。")
-    html = rc.page_shell(f"{year} {rc.race_zh(race_name, year)}｜第 {rnd} 站賽果",
+    html = rc.page_shell(f"{year} F1 {rc.race_zh(race_name, year)}｜第 {rnd} 站賽果",
                          desc, canonical, jsonld, body,
                          active="seasons", extra_css=p0.ENTITY_CSS + SEASON_CSS)
     out = PUB / "seasons" / str(year) / "rounds" / str(rnd)
