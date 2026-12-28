@@ -160,13 +160,15 @@ class TestTitleLayerPanguSpacing(unittest.TestCase):
         self.assertEqual(bad, {}, f"標題層缺盤古之白：{bad}")
 
     def test_tsunoda_title_has_the_space(self):
-        """線上實例定點釘死：無譯名車手的 title 必須是「Tsunoda 生涯數據」。"""
+        """線上實例定點釘死：無譯名車手的 title 必須是「Tsunoda F1 生涯數據」（2026-12-28 起補 F1）。"""
         f = self.PUB / "drivers" / "tsunoda" / "index.html"
         if not f.exists():
             self.skipTest("tsunoda 頁不存在")
         html = f.read_text(encoding="utf-8")
-        self.assertIn("Tsunoda 生涯", html)
+        self.assertIn("Tsunoda F1 生涯", html)
         self.assertNotIn("Tsunoda生涯", html)
+        self.assertNotIn("TsunodaF1", html)
+        self.assertNotIn("F1生涯", html)
 
     def test_scanner_actually_catches_a_glued_title(self):
         """反向：掃描器本身要能抓到問題字串，否則上面兩條是裝飾。
