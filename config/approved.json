@@ -1558,6 +1558,15 @@
       "check_report_sha256": "2684bbe7bbcf77fdab877fbb4e417778d20cf3d9034098f1318b98fb4fd226a6",
       "approved_by": "charlie",
       "note": "2026-12-28 Charlie「racing #173 放行，今天就上」。產稿 Codex，事實查核 Agy（Gemini Neon）兩輪、只對事實表未上網（查核桌 2026-12-28-racing-tracks-batch2）。價格與營業時間為 2026-12-28 查到的資料。"
+    },
+    {
+      "slug": "season-intro-2026",
+      "article_sha256": "479ab0d043c5de71a85a050b10033596ba6b0372ed15579c3210e630848638fe",
+      "facts_sha256": "1f37330726113d6d5dc53ecbdc6ea0f655ca0659b31e6c8cefa8f41ff62b8b5e",
+      "check_report_sha256": null,
+      "approved_by": "charlie",
+      "approved_at": "2026-12-28T22:39:59+08:00",
+      "note": "2026 賽季人工導言核准"
     }
   ]
 }
