@@ -1567,6 +1567,15 @@
       "approved_by": "charlie",
       "approved_at": "2026-12-28T22:39:59+08:00",
       "note": "2026 賽季人工導言核准"
+    },
+    {
+      "slug": "kenting-hengchun-karting-tracks-guide",
+      "approved_at": "2026-12-28T23:19:49+08:00",
+      "article_sha256": "c3f57dbe2c1e6f26f63087fce9e6a518414ce9cec26b38c5c211194f97c2a764",
+      "facts_sha256": null,
+      "check_report_sha256": "790b6d75b72a4319c059865458bd3e72d158b4a125633f3119dcae6449b7ecca",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #178 放行」（未指定日期，當天上線）。產稿 Codex，事實查核 Agy（Gemini Neon）兩輪共 4 條、全部已改，只對事實表未上網（查核桌 2026-12-28-racing-tracks-batch2；本欄 SHA 為第二輪報告，第二輪那一條改完後未再送審）。價格、營業時間與車程為 2026-12-28 查到的資料。"
     }
   ]
 }
