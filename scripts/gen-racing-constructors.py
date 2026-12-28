@@ -256,13 +256,13 @@ def gen_constructor(cid, con):
     # 「Alpine車隊生涯數據」。rc.phrase() 在羅馬字／數字結尾時補盤古之白。
     disp = zh or name
     # 有核准譯名時，標題同時帶原文與「F1」：搜尋的人多半打英文隊名或「F1」，
-    # 只有中文譯名的標題對不上（2026-12-28）。沒有譯名的維持原寫法，不重複原文。
-    # Alpine／Racing Bulls 的「譯名」就是原文（沒有中日韓字），照舊；原文隊名本身已含
-    # F1 的（Haas F1 Team）不再補一次。
+    # 只有中文譯名的標題對不上（2026-12-28）。Alpine／Racing Bulls 的「譯名」就是原文
+    # （沒有中日韓字），不重複原文，但一樣補「F1」；原文隊名本身已含 F1 的
+    # （Haas F1 Team）不再補一次。
     if zh and any("\u4e00" <= ch <= "\u9fff" for ch in zh):
         title = f"{zh} {name} 車隊生涯數據" if "F1" in name.split() else f"{zh} {name} F1 車隊生涯數據"
     else:
-        title = rc.phrase(disp, "車隊生涯數據")
+        title = rc.phrase(disp, "車隊生涯數據") if "F1" in disp.split() else f"{disp} F1 車隊生涯數據"
     write_page(["constructors", slug], title,
                rc.phrase(disp, "的車隊世界冠軍、分站勝場、頒獎台與參賽場次，每個數字可回溯官方來源。"),
                ld, body)

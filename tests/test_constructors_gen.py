@@ -210,7 +210,7 @@ class GenerationTests(unittest.TestCase):
             return (self.tmp / "constructors" / slug / "index.html").read_text(encoding="utf-8")
         self.assertIn("<title>麥拉倫 McLaren F1 車隊生涯數據", title("mclaren"))
         self.assertIn("<title>哈斯 Haas F1 Team 車隊生涯數據", title("haas"))
-        self.assertIn("<title>Alpine 車隊生涯數據", title("alpine"))
+        self.assertIn("<title>Alpine F1 車隊生涯數據", title("alpine"))
 
     def test_two_runs_byte_identical(self):
         other = pathlib.Path(tempfile.mkdtemp())
