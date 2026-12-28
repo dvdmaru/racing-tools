@@ -486,7 +486,7 @@ class DriverSubpageTests(unittest.TestCase):
         self.assertIn("無退賽紀錄", self.html)
 
     def test_unique_title(self):
-        self.assertIn("<title>麥可・舒馬克（Michael Schumacher）｜2002 賽季成績", self.html)
+        self.assertIn("<title>麥可・舒馬克（Michael Schumacher）｜2002 F1 賽季成績", self.html)
 
 
 class TeamSubpageTests(unittest.TestCase):

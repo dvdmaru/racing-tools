@@ -1,0 +1,66 @@
+{
+  "_comment": "2026 賽季導言 facts pack。數字全部由 scripts/check-season-intros.py 對 data/f1/db.sqlite 重查；規則改版與新車隊參賽兩句是背景，列為 external_history、不進機械對帳。",
+  "season": 2026,
+  "claims": [
+    {
+      "kind": "season_exists",
+      "text": "2026 賽季",
+      "value": 2026,
+      "verified": true,
+      "source": "sqlite: SELECT 1 FROM seasons WHERE year=2026",
+      "anchors": [
+        "2026 年"
+      ]
+    },
+    {
+      "kind": "season_rounds",
+      "text": "全季共 23 站",
+      "value": 23,
+      "verified": true,
+      "source": "sqlite: SELECT MAX(round) FROM races WHERE season=2026",
+      "anchors": [
+        "共 23 站"
+      ]
+    },
+    {
+      "kind": "champion_wins",
+      "driver": "antonelli",
+      "text": "安東內利 10 場分站冠軍",
+      "value": 10,
+      "verified": true,
+      "source": "sqlite: SELECT wins FROM driver_standings WHERE season=2026 AND position=1",
+      "anchors": [
+        "拿下 10 場"
+      ]
+    },
+    {
+      "kind": "champion_points",
+      "driver": "antonelli",
+      "text": "安東內利以 442 分奪冠",
+      "value": 442,
+      "verified": true,
+      "source": "sqlite: SELECT points FROM driver_standings WHERE season=2026 AND position=1",
+      "anchors": [
+        "以 442 分"
+      ]
+    },
+    {
+      "kind": "runner_up_points",
+      "driver": "max_verstappen",
+      "text": "維斯塔潘 341 分",
+      "value": 341,
+      "verified": true,
+      "source": "sqlite: SELECT points FROM driver_standings WHERE season=2026 AND position=2",
+      "anchors": [
+        "對 341 分"
+      ]
+    }
+  ],
+  "external_history": [
+    "2026 年起採用新一代動力單元與車身規則——規章沿革背景，站上另有《2026 規則指南》一文。",
+    "奧迪（Audi）與凱迪拉克（Cadillac）在 2026 年首度以車隊身分參賽——車隊沿革背景。",
+    "安東內利奪得生涯首座世界冠軍——生涯里程碑背景。",
+    "賓士（Mercedes）拿下 2026 年車隊冠軍——取自 constructor_standings 榜首，句中沒有數字。"
+  ],
+  "non_statistical_tokens": []
+}
