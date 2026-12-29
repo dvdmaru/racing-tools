@@ -174,4 +174,6 @@ F1 官方站寫明，[中國站所有門票都要在賽前數週登記完整護�
 
 ## 站內延伸閱讀
 
+- [新加坡 F1 門票怎麼買？2027 看台怎麼選、進場閘門與交通整理](/articles/f1-singapore-grand-prix-ticket-travel-guide/)
+- [2027 日本 F1 鈴鹿賽車場攻略：票怎麼買、坐哪裡、從名古屋怎麼去](/articles/f1-japan-suzuka-ticket-travel-guide/)
 - [2027 F1 賽程表：24 站正賽台北時間，哪 7 場要熬到週一？](/articles/f1-2027-calendar-taipei/)
