@@ -49,6 +49,8 @@ The Race 與 RacingNews365 當時還說，這個妥協只談定用在 2027 年�
 
 12 月 10 日發布的《2027 年 F1 運動規則》Section B，Issue 02，已把這一條寫進正文：B2.5.2 條以超過 290 公里的最少完整圈數排定正賽，兩項例外和 Issue 09 附錄所列的相同。2027 年的條文不必再到 2026 年規則的附錄裡找。
 
+同一份文件的附錄 B5 另外列了「Changes for 2028」。那裡的 B2.5.2 條，寫的是超過 305 公里的最少完整圈數，安全車暖胎圈與摩納哥兩項例外照舊。照這份文件，290 公里的門檻只寫在 2027 年的條文裡。
+
 文件的治理欄列了 F1 Commission 與 WMSC，但沒有 F1 Commission 的表決紀錄，也沒有寫明 2027 年內從哪一天起適用。這些空白不替它補。
 
 ## 範圍與版本
@@ -57,7 +59,7 @@ The Race 與 RacingNews365 當時還說，這個妥協只談定用在 2027 年�
 
 ## 資料來源
 
-一手文件：[FIA 2027 Formula 1 Regulations, Section B [Sporting], Issue 02（2026-12-10，WMSC 2026-12-10 批准）](https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_b_sporting_-_iss_02_-_2026-12-10.pdf)（正文 B2.5.2 條：超過 290 公里的最少完整圈數，摩納哥 260 公里與安全車暖胎圈兩項例外）；[FIA 2026 Formula 1 Sporting Regulations, Section B, Issue 09（2026-10-01，WMSC 2026-09-30 批准）](https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_09_-_2026-10-01.pdf)（現行 B2.5.2 條，以及附錄 B5「Changes for 2027」的 B2.5.2 條：門檻改為 290 公里、摩納哥 260 公里保留）；[同一份規則的 Issue 08（2026-08-05）](https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_08_-_2026-08-05_7.pdf)（Issue 08 版附錄 B5「Changes for 2027」的 B2.5.2 條，用於比對 Issue 09 的改動）；FIA 規則發布頁 [https://www.fia.com/regulation/category/110](https://www.fia.com/regulation/category/110)（截至 2026-09-04 尚無獨立的 2027 年運動規則文件，2026-09-27 補查仍同）。
+一手文件：[FIA 2027 Formula 1 Regulations, Section B [Sporting], Issue 02（2026-12-10，WMSC 2026-12-10 批准）](https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_b_sporting_-_iss_02_-_2026-12-10.pdf)（正文 B2.5.2 條：超過 290 公里的最少完整圈數，摩納哥 260 公里與安全車暖胎圈兩項例外；附錄 B5「Changes for 2028」的 B2.5.2 條：305 公里）；[FIA 2026 Formula 1 Sporting Regulations, Section B, Issue 09（2026-10-01，WMSC 2026-09-30 批准）](https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_09_-_2026-10-01.pdf)（現行 B2.5.2 條，以及附錄 B5「Changes for 2027」的 B2.5.2 條：門檻改為 290 公里、摩納哥 260 公里保留）；[同一份規則的 Issue 08（2026-08-05）](https://www.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_08_-_2026-08-05_7.pdf)（Issue 08 版附錄 B5「Changes for 2027」的 B2.5.2 條，用於比對 Issue 09 的改動）；FIA 規則發布頁 [https://www.fia.com/regulation/category/110](https://www.fia.com/regulation/category/110)（截至 2026-09-04 尚無獨立的 2027 年運動規則文件，2026-09-27 補查仍同）。
 
 媒體報導：
 
