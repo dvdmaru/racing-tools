@@ -625,21 +625,21 @@
     },
     {
       "slug": "f1-101-flags",
-      "article_sha256": "46de84b988fb7168ee5acf7c606f35365c8c737e75640d555ca5efbf2dc0b10b",
+      "article_sha256": "05a7a085ceaeaa6ac765cac89c8949422c5c924d7dd4976f465b0c64295c2377",
       "facts_sha256": null,
       "check_report_sha256": null,
       "approved_by": "charlie",
-      "approved_at": "2026-09-25T18:00:00+08:00",
-      "note": "F1 新手村第一批（10 篇之一）。Charlie 2026-09-25 指示「先做第一批，用 SVG 畫圖，使用 Conductor 模式」。流程：agy 研究席建事實包（只准 read_url，FIA 2026 規章＋formula1.com＋Pirelli）→Claude 查核棒逐條對 FIA 2026 規章原文（本機 pdftotext 純文字）與官方頁核對並補查缺口（agy 有錯：例如把衝刺站寫成奧斯汀／聖保羅，已依本站賽曆更正）→寫手只准用標 ✅／✏️改 的條目→agy 異源審稿（R1）與 Claude 修正棒逐條驗證再改（審稿席自己的建議也有錯，已駁回或改寫）→冷讀席（DeepSeek，只讀公開成品）→可讀性修正→圖片以 headless Chrome 手機寬實渲染逐張目視。Terra 異源複核（第二席）2026-09-25 跑了兩批共十篇：無 BLOCKER，共 15 條 MAJOR／MINOR 與疑慮；每條都由修正棒對 FIA 規章原文或事實包驗證後才改，14 條採納或部分採納，1 條駁回（『可酌減最多 4 圈』屬 2027 年條文，2026 現行不適用）。Terra 之後的修正輪未再複審。agy 第三輪審稿因額度 429 未能執行。桌檔與事實包：CoWork/roundtable/2026-09-25-racing-newbie-village/。核准者為 Charlie（PR 合併前需他本人授權）；本欄簽核依 Charlie 對本批的明示指示，由指揮位代為登錄。 【2026-11-07 舊文 next30 發布】Charlie 於30篇定稿交付後明示「發佈」，授權本批重簽、建置、合併與部署。原生Codex獨立查核30篇ready、32項修正結案；非Claude查核或異源盲測。逐篇最終SHA對版通過，SVG文字及遙測封面指定勘誤見CoWork/Charlie/2026-11-07/racing-restyle-next30/harness/reviews。保留歷史approved_at、approved_by、facts與check_report。"
+      "approved_at": "2026-12-29T16:48:26+08:00",
+      "note": "F1 新手村第一批（10 篇之一）。Charlie 2026-09-25 指示「先做第一批，用 SVG 畫圖，使用 Conductor 模式」。流程：agy 研究席建事實包（只准 read_url，FIA 2026 規章＋formula1.com＋Pirelli）→Claude 查核棒逐條對 FIA 2026 規章原文（本機 pdftotext 純文字）與官方頁核對並補查缺口（agy 有錯：例如把衝刺站寫成奧斯汀／聖保羅，已依本站賽曆更正）→寫手只准用標 ✅／✏️改 的條目→agy 異源審稿（R1）與 Claude 修正棒逐條驗證再改（審稿席自己的建議也有錯，已駁回或改寫）→冷讀席（DeepSeek，只讀公開成品）→可讀性修正→圖片以 headless Chrome 手機寬實渲染逐張目視。Terra 異源複核（第二席）2026-09-25 跑了兩批共十篇：無 BLOCKER，共 15 條 MAJOR／MINOR 與疑慮；每條都由修正棒對 FIA 規章原文或事實包驗證後才改，14 條採納或部分採納，1 條駁回（『可酌減最多 4 圈』屬 2027 年條文，2026 現行不適用）。Terra 之後的修正輪未再複審。agy 第三輪審稿因額度 429 未能執行。桌檔與事實包：CoWork/roundtable/2026-09-25-racing-newbie-village/。核准者為 Charlie（PR 合併前需他本人授權）；本欄簽核依 Charlie 對本批的明示指示，由指揮位代為登錄。 【2026-11-07 舊文 next30 發布】Charlie 於30篇定稿交付後明示「發佈」，授權本批重簽、建置、合併與部署。原生Codex獨立查核30篇ready、32項修正結案；非Claude查核或異源盲測。逐篇最終SHA對版通過，SVG文字及遙測封面指定勘誤見CoWork/Charlie/2026-11-07/racing-restyle-next30/harness/reviews。保留歷史approved_at、approved_by、facts與check_report。｜2026-12-29 重簽：Charlie「賽車站照審稿改」（年末補鏈與標題；Codex 提案、Claude 審稿改寫）。標題與正文大標改為「F1 旗號怎麼看？黑白旗、方格旗、雙黃旗與紅旗的差別」，正文未動；沒有新增事實主張，未另送查核。"
     },
     {
       "slug": "f1-101-penalties",
-      "article_sha256": "3461891607177595eee0e5515518a4c2166e6b35becb4f8e76d2ff5635dd38ce",
+      "article_sha256": "f78b35b37aeec46da6956093013f6245a799713ade82c7c2bef59bdae8a1f825",
       "facts_sha256": null,
       "check_report_sha256": null,
       "approved_by": "charlie",
-      "approved_at": "2026-09-26T12:16:35+08:00",
-      "note": "F1 新手村第一批（10 篇之一）。Charlie 2026-09-25 指示「先做第一批，用 SVG 畫圖，使用 Conductor 模式」。流程：agy 研究席建事實包（只准 read_url，FIA 2026 規章＋formula1.com＋Pirelli）→Claude 查核棒逐條對 FIA 2026 規章原文（本機 pdftotext 純文字）與官方頁核對並補查缺口（agy 有錯：例如把衝刺站寫成奧斯汀／聖保羅，已依本站賽曆更正）→寫手只准用標 ✅／✏️改 的條目→agy 異源審稿（R1）與 Claude 修正棒逐條驗證再改（審稿席自己的建議也有錯，已駁回或改寫）→冷讀席（DeepSeek，只讀公開成品）→可讀性修正→圖片以 headless Chrome 手機寬實渲染逐張目視。Terra 異源複核（第二席）2026-09-25 跑了兩批共十篇：無 BLOCKER，共 15 條 MAJOR／MINOR 與疑慮；每條都由修正棒對 FIA 規章原文或事實包驗證後才改，14 條採納或部分採納，1 條駁回（『可酌減最多 4 圈』屬 2027 年條文，2026 現行不適用）。Terra 之後的修正輪未再複審。agy 第三輪審稿因額度 429 未能執行。桌檔與事實包：CoWork/roundtable/2026-09-25-racing-newbie-village/。核准者為 Charlie（PR 合併前需他本人授權）；本欄簽核依 Charlie 對本批的明示指示，由指揮位代為登錄。　2026-09-26 修正（Charlie 2026-09-26 授權「另開 PR 修」）：第 130 行改為『規章本身沒寫 5 秒或 10 秒的基準；FIA 另有公布無規範效力的《2026 F1 Penalty Guidelines》』並連 stewards 篇；同一誤導的 subtitle、限制句同步；補 B2.5.5.a 例外、B1.6.3.a.ii 練習賽超速可另罰、超級執照罰分補『依 ISC 等規定』限定、來源清單補 B1.9.3 與指引一手來源。逐條回 FIA 2026 規章本機純文字與原頁（curl）核對後改；Terra 異源複核 0 BLOCKER，複核後的小修（見下）未再複審。 【2026-11-07 舊文 next30 發布】Charlie 於30篇定稿交付後明示「發佈」，授權本批重簽、建置、合併與部署。原生Codex獨立查核30篇ready、32項修正結案；非Claude查核或異源盲測。逐篇最終SHA對版通過，SVG文字及遙測封面指定勘誤見CoWork/Charlie/2026-11-07/racing-restyle-next30/harness/reviews。保留歷史approved_at、approved_by、facts與check_report。"
+      "approved_at": "2026-12-29T16:48:26+08:00",
+      "note": "F1 新手村第一批（10 篇之一）。Charlie 2026-09-25 指示「先做第一批，用 SVG 畫圖，使用 Conductor 模式」。流程：agy 研究席建事實包（只准 read_url，FIA 2026 規章＋formula1.com＋Pirelli）→Claude 查核棒逐條對 FIA 2026 規章原文（本機 pdftotext 純文字）與官方頁核對並補查缺口（agy 有錯：例如把衝刺站寫成奧斯汀／聖保羅，已依本站賽曆更正）→寫手只准用標 ✅／✏️改 的條目→agy 異源審稿（R1）與 Claude 修正棒逐條驗證再改（審稿席自己的建議也有錯，已駁回或改寫）→冷讀席（DeepSeek，只讀公開成品）→可讀性修正→圖片以 headless Chrome 手機寬實渲染逐張目視。Terra 異源複核（第二席）2026-09-25 跑了兩批共十篇：無 BLOCKER，共 15 條 MAJOR／MINOR 與疑慮；每條都由修正棒對 FIA 規章原文或事實包驗證後才改，14 條採納或部分採納，1 條駁回（『可酌減最多 4 圈』屬 2027 年條文，2026 現行不適用）。Terra 之後的修正輪未再複審。agy 第三輪審稿因額度 429 未能執行。桌檔與事實包：CoWork/roundtable/2026-09-25-racing-newbie-village/。核准者為 Charlie（PR 合併前需他本人授權）；本欄簽核依 Charlie 對本批的明示指示，由指揮位代為登錄。　2026-09-26 修正（Charlie 2026-09-26 授權「另開 PR 修」）：第 130 行改為『規章本身沒寫 5 秒或 10 秒的基準；FIA 另有公布無規範效力的《2026 F1 Penalty Guidelines》』並連 stewards 篇；同一誤導的 subtitle、限制句同步；補 B2.5.5.a 例外、B1.6.3.a.ii 練習賽超速可另罰、超級執照罰分補『依 ISC 等規定』限定、來源清單補 B1.9.3 與指引一手來源。逐條回 FIA 2026 規章本機純文字與原頁（curl）核對後改；Terra 異源複核 0 BLOCKER，複核後的小修（見下）未再複審。 【2026-11-07 舊文 next30 發布】Charlie 於30篇定稿交付後明示「發佈」，授權本批重簽、建置、合併與部署。原生Codex獨立查核30篇ready、32項修正結案；非Claude查核或異源盲測。逐篇最終SHA對版通過，SVG文字及遙測封面指定勘誤見CoWork/Charlie/2026-11-07/racing-restyle-next30/harness/reviews。保留歷史approved_at、approved_by、facts與check_report。｜2026-12-29 重簽：Charlie「賽車站照審稿改」（年末補鏈與標題；Codex 提案、Claude 審稿改寫）。補一段站內連結到賽道界線篇，原段落未動；沒有新增事實主張，未另送查核。"
     },
     {
       "slug": "f1-101-pit-stop-strategy",
@@ -652,12 +652,12 @@
     },
     {
       "slug": "f1-101-points-championship",
-      "article_sha256": "9976e807f816242f61c5036d841386e610a2c50f5eb62c4b228d997916ba2119",
+      "article_sha256": "13393d688152015fb3486103866f5b13d7688351477cc3335d467613adb3af33",
       "facts_sha256": null,
       "check_report_sha256": null,
       "approved_by": "charlie",
-      "approved_at": "2026-09-26T12:16:35+08:00",
-      "note": "F1 新手村第一批（10 篇之一）。Charlie 2026-09-25 指示「先做第一批，用 SVG 畫圖，使用 Conductor 模式」。流程：agy 研究席建事實包（只准 read_url，FIA 2026 規章＋formula1.com＋Pirelli）→Claude 查核棒逐條對 FIA 2026 規章原文（本機 pdftotext 純文字）與官方頁核對並補查缺口（agy 有錯：例如把衝刺站寫成奧斯汀／聖保羅，已依本站賽曆更正）→寫手只准用標 ✅／✏️改 的條目→agy 異源審稿（R1）與 Claude 修正棒逐條驗證再改（審稿席自己的建議也有錯，已駁回或改寫）→冷讀席（DeepSeek，只讀公開成品）→可讀性修正→圖片以 headless Chrome 手機寬實渲染逐張目視。Terra 異源複核（第二席）2026-09-25 跑了兩批共十篇：無 BLOCKER，共 15 條 MAJOR／MINOR 與疑慮；每條都由修正棒對 FIA 規章原文或事實包驗證後才改，14 條採納或部分採納，1 條駁回（『可酌減最多 4 圈』屬 2027 年條文，2026 現行不適用）。Terra 之後的修正輪未再複審。agy 第三輪審稿因額度 429 未能執行。桌檔與事實包：CoWork/roundtable/2026-09-25-racing-newbie-village/。核准者為 Charlie（PR 合併前需他本人授權）；本欄簽核依 Charlie 對本批的明示指示，由指揮位代為登錄。　2026-09-26 修正（Charlie 2026-09-26 授權「另開 PR 修」）：資料來源 Section A 由 Issue 01 改 Issue 03（2026-06-25），引用條文逐行對 Issue 03 核過未變；衝刺賽發分條件補『連續完整』兩圈；FAQ 名額說法改與積分表各欄一致；同分比法第一步改引 A2.1.4c 原文『in a race』並寫明規章未說明衝刺賽勝場是否計入。逐條回 FIA 2026 規章本機純文字與原頁（curl）核對後改；Terra 異源複核 0 BLOCKER，複核後的小修（見下）未再複審。 【2026-11-07 舊文 remaining36 發布】Charlie 於36篇定稿交付後明示「發佈」，授權本批重簽、建置、合併與部署。原生Codex獨立查核36篇ready、11項紀錄結案；非Claude查核或異源盲測。逐篇最終SHA對版通過，SVG與圖說指定勘誤見CoWork/Charlie/2026-11-07/racing-restyle-remaining36/harness/reviews。保留歷史approved_at、approved_by、facts與check_report。"
+      "approved_at": "2026-12-29T16:48:26+08:00",
+      "note": "F1 新手村第一批（10 篇之一）。Charlie 2026-09-25 指示「先做第一批，用 SVG 畫圖，使用 Conductor 模式」。流程：agy 研究席建事實包（只准 read_url，FIA 2026 規章＋formula1.com＋Pirelli）→Claude 查核棒逐條對 FIA 2026 規章原文（本機 pdftotext 純文字）與官方頁核對並補查缺口（agy 有錯：例如把衝刺站寫成奧斯汀／聖保羅，已依本站賽曆更正）→寫手只准用標 ✅／✏️改 的條目→agy 異源審稿（R1）與 Claude 修正棒逐條驗證再改（審稿席自己的建議也有錯，已駁回或改寫）→冷讀席（DeepSeek，只讀公開成品）→可讀性修正→圖片以 headless Chrome 手機寬實渲染逐張目視。Terra 異源複核（第二席）2026-09-25 跑了兩批共十篇：無 BLOCKER，共 15 條 MAJOR／MINOR 與疑慮；每條都由修正棒對 FIA 規章原文或事實包驗證後才改，14 條採納或部分採納，1 條駁回（『可酌減最多 4 圈』屬 2027 年條文，2026 現行不適用）。Terra 之後的修正輪未再複審。agy 第三輪審稿因額度 429 未能執行。桌檔與事實包：CoWork/roundtable/2026-09-25-racing-newbie-village/。核准者為 Charlie（PR 合併前需他本人授權）；本欄簽核依 Charlie 對本批的明示指示，由指揮位代為登錄。　2026-09-26 修正（Charlie 2026-09-26 授權「另開 PR 修」）：資料來源 Section A 由 Issue 01 改 Issue 03（2026-06-25），引用條文逐行對 Issue 03 核過未變；衝刺賽發分條件補『連續完整』兩圈；FAQ 名額說法改與積分表各欄一致；同分比法第一步改引 A2.1.4c 原文『in a race』並寫明規章未說明衝刺賽勝場是否計入。逐條回 FIA 2026 規章本機純文字與原頁（curl）核對後改；Terra 異源複核 0 BLOCKER，複核後的小修（見下）未再複審。 【2026-11-07 舊文 remaining36 發布】Charlie 於36篇定稿交付後明示「發佈」，授權本批重簽、建置、合併與部署。原生Codex獨立查核36篇ready、11項紀錄結案；非Claude查核或異源盲測。逐篇最終SHA對版通過，SVG與圖說指定勘誤見CoWork/Charlie/2026-11-07/racing-restyle-remaining36/harness/reviews。保留歷史approved_at、approved_by、facts與check_report。｜2026-12-29 重簽：Charlie「賽車站照審稿改」（年末補鏈與標題；Codex 提案、Claude 審稿改寫）。標題與正文大標改為「F1 積分表怎麼看？正賽、衝刺賽、縮短賽程與同分排名規則」，正文未動；沒有新增事實主張，未另送查核。"
     },
     {
       "slug": "f1-101-qualifying",
@@ -1417,12 +1417,12 @@
     },
     {
       "slug": "f1-single-season-wins",
-      "article_sha256": "d80d2679df16a7d3448091ce7b6bf358762d57ab8614e851389b58820be59928",
+      "article_sha256": "caf09dc5cff91189a5a3928077195d311e73797cec14563c5e312e046750ed83",
       "facts_sha256": null,
       "check_report_sha256": null,
       "approved_by": "charlie",
-      "approved_at": "2026-11-30T10:40:46+08:00",
-      "note": "2026-11-30 選題台 R1。依 Charlie 11/22 七站雙席查核後自動上線授權代登。Claude Opus、Agy Argon Low 完稿查核，FIA 最終分類與 F1 官網逐年賽果覆核。證據在 CoWork/Charlie/2026-11-30/topic-desk/racing。"
+      "approved_at": "2026-12-29T17:26:49+08:00",
+      "note": "2026-11-30 選題台 R1。依 Charlie 11/22 七站雙席查核後自動上線授權代登。Claude Opus、Agy Argon Low 完稿查核，FIA 最終分類與 F1 官網逐年賽果覆核。證據在 CoWork/Charlie/2026-11-30/topic-desk/racing。｜2026-12-29 重簽：Charlie「賽車站照審稿改」（年末補鏈與標題；Codex 提案、Claude 審稿改寫）。補一段站內連結到生涯勝場榜，原段落未動；沒有新增事實主張，未另送查核。同日 Codex 合併前審查指出導讀句「勝場與勝率排名」不準（目標頁只依勝場排名），已改為「生涯勝場排名與各自的勝率」。"
     },
     {
       "slug": "f1-first-pole-wait",
@@ -1552,12 +1552,12 @@
     },
     {
       "slug": "taiwan-karting-racing-tracks-list",
-      "approved_at": "2026-12-28T17:59:05+08:00",
-      "article_sha256": "6b9c2836e1966fc680e0262857095ad415c87f27debc0c622d63fdb17d856599",
+      "approved_at": "2026-12-29T16:48:26+08:00",
+      "article_sha256": "13608a0889fce339a858cd41e4c5d887ee264c0fcc4381337deb44533f7a6a9d",
       "facts_sha256": null,
       "check_report_sha256": "2684bbe7bbcf77fdab877fbb4e417778d20cf3d9034098f1318b98fb4fd226a6",
       "approved_by": "charlie",
-      "note": "2026-12-28 Charlie「racing #173 放行，今天就上」。產稿 Codex，事實查核 Agy（Gemini Neon）兩輪、只對事實表未上網（查核桌 2026-12-28-racing-tracks-batch2）。價格與營業時間為 2026-12-28 查到的資料。"
+      "note": "2026-12-28 Charlie「racing #173 放行，今天就上」。產稿 Codex，事實查核 Agy（Gemini Neon）兩輪、只對事實表未上網（查核桌 2026-12-28-racing-tracks-batch2）。價格與營業時間為 2026-12-28 查到的資料。｜2026-12-29 重簽：Charlie「賽車站照審稿改」（年末補鏈與標題；Codex 提案、Claude 審稿改寫）。正文補一段站內連結到墾丁卡丁車篇、延伸閱讀加同一條，原段落未動；沒有新增事實主張，未另送查核。"
     },
     {
       "slug": "season-intro-2026",
