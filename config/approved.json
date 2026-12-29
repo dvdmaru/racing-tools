@@ -1526,7 +1526,7 @@
     {
       "slug": "f1-taiwan-live-broadcast-guide",
       "approved_at": "2026-12-28T14:48:39+08:00",
-      "article_sha256": "f96c41b0e786755b618b2bb5b1534dcd4f1c54148d693eb2167faa3504de2002",
+      "article_sha256": "abc194031359a2f9cac4cf305ed06efb273e2e4510760b7d699d08de5e1c99be",
       "facts_sha256": null,
       "check_report_sha256": "36c50bc08459c92d082cbe3e420838f09e6f9a14eb4381a8b55b703dfbc808ea",
       "approved_by": "charlie",
@@ -1535,7 +1535,7 @@
     {
       "slug": "f1-tickets-how-to-buy",
       "approved_at": "2026-12-28T14:48:39+08:00",
-      "article_sha256": "5979cb8cb24259cce56402511d8ab0eb566f6f419016b05ddca082a494067be5",
+      "article_sha256": "cfab7ea70c6f95db029e5478a4ffaf4c282d98fcfb9692693538e9faa6674a9e",
       "facts_sha256": null,
       "check_report_sha256": "f9955806407836a9f9de4f70fdb609b92b903f6cc4061357369cc44b0c4132ba",
       "approved_by": "charlie",
@@ -1576,6 +1576,24 @@
       "check_report_sha256": "790b6d75b72a4319c059865458bd3e72d158b4a125633f3119dcae6449b7ecca",
       "approved_by": "charlie",
       "note": "2026-12-28 Charlie「racing #178 放行」（未指定日期，當天上線）。產稿 Codex，事實查核 Agy（Gemini Neon）兩輪共 4 條、全部已改，只對事實表未上網（查核桌 2026-12-28-racing-tracks-batch2；本欄 SHA 為第二輪報告，第二輪那一條改完後未再送審）。價格、營業時間與車程為 2026-12-28 查到的資料。"
+    },
+    {
+      "slug": "f1-japan-suzuka-ticket-travel-guide",
+      "approved_at": "2026-12-29T10:03:56+08:00",
+      "article_sha256": "03451895294ce6b35ea7f937c12b56f02d6c0d83756c50e8fb37f634a3727697",
+      "facts_sha256": null,
+      "check_report_sha256": "c3df7841f47d366d4e782f2f4682ef49f78b31498c39a3f8f2aa42b23aa8e3b6",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-29；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
+    },
+    {
+      "slug": "f1-singapore-grand-prix-ticket-travel-guide",
+      "approved_at": "2026-12-29T10:03:56+08:00",
+      "article_sha256": "288a518bab470b7efc3e49ecaaa9250ceb3f71cd0b18a0f86bd42faba6529fcd",
+      "facts_sha256": null,
+      "check_report_sha256": "b335efa1ad2e8dec980787703f390c68774bfcaa55afdd3fbf8707a433e622ca",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-29；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
     }
   ]
 }

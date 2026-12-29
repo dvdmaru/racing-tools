@@ -161,6 +161,6 @@ F1 官網目前只寫 [F1 TV Pro 和 Premium 限部分地區提供](https://www.
 ## 站內延伸閱讀
 
 - [2027 F1 賽程表：24 站正賽台北時間，哪 7 場要熬到週一？](/articles/f1-2027-calendar-taipei/)
-- [F1 衝刺賽週末怎麼跑：多一場短賽，其他環節怎麼跟著變](/articles/f1-101-sprint-weekend/)
+- [F1 衝刺賽是什麼？衝刺週末怎麼跑、積分怎麼算、罰退與封閉管制怎麼分](/articles/f1-101-sprint-weekend/)
 - [2027 F1 衝刺賽有哪 10 站？台北時間表與 2021 年起歷屆場地對照](/articles/f1-sprint-calendar-2021-2027/)
 - [F1 門票去哪裡買？2027 年官方管道、開賣時間與票價整理](/articles/f1-tickets-how-to-buy/)
