@@ -91,17 +91,23 @@ function watch(s){
   if(s._adWatched)return; s._adWatched=true;
   s.addEventListener('click',function(){ga('select_promotion',s);});
   if(!('IntersectionObserver' in window))return;
-  var t=null, done=false;
+  // inView 記住最後一次觀察到的可見狀態：分頁回到前景時瀏覽器不會再送觀察事件，
+  // 要靠它重新起計時（從零計滿 1 秒），否則切走再回來的曝光會漏記。
+  var t=null, done=false, inView=false;
+  function stop(){if(t){clearTimeout(t);t=null;}}
+  function start(){
+    if(done||t||!inView||document.hidden)return;
+    t=setTimeout(function(){t=null;done=true;io.disconnect();ga('view_promotion',s);},1000);
+  }
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(done)return;
-      if(e.isIntersecting&&e.intersectionRatio>=0.5&&!document.hidden){
-        if(!t)t=setTimeout(function(){done=true;io.disconnect();ga('view_promotion',s);},1000);
-      }else if(t){clearTimeout(t);t=null;}
+      inView=e.isIntersecting&&e.intersectionRatio>=0.5;
+      if(inView)start();else stop();
     });
   },{threshold:[0,0.5,1]});
   io.observe(s);
-  document.addEventListener('visibilitychange',function(){if(document.hidden&&t){clearTimeout(t);t=null;}});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start();});
 }
 function okUrl(u){try{var x=new URL(u);return x.protocol==='https:'?x:null;}catch(e){return null;}}
 function withUtm(x,slot,id){

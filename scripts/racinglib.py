@@ -699,6 +699,17 @@ def extract_excerpt(body: str, length: int = 120) -> str:
 
 # ---------- 台北時間 ----------
 
+def utc_today(now=None):
+    """「今天」一律取 UTC 日期。
+
+    賽曆快照的 `date` 是 UTC 日期；拿建置主機的本地日期去比，主機在台北時每天 0–8 點會早一天
+    翻頁，UTC 當天稍晚才開跑的站（美洲賽站）就被當成已過而跳到下一站。CI 主機本來就是 UTC，
+    這個差別只在本機建置與排程上線時出現（2026-12-29 Codex 程式審查）。
+    """
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return now.astimezone(datetime.timezone.utc).date()
+
+
 def to_taipei(date_str: str, time_str: str):
     """Ergast 的 date + time（UTC）→ 台北 datetime；time 缺席回 None。"""
     if not date_str or not time_str or TAIPEI is None:
