@@ -1417,12 +1417,12 @@
     },
     {
       "slug": "f1-single-season-wins",
-      "article_sha256": "dc5f801e2779d19664937a0c2898c6e25dd2b734ede88948e06f4ae2b8ed7cc0",
+      "article_sha256": "caf09dc5cff91189a5a3928077195d311e73797cec14563c5e312e046750ed83",
       "facts_sha256": null,
       "check_report_sha256": null,
       "approved_by": "charlie",
-      "approved_at": "2026-12-29T16:48:26+08:00",
-      "note": "2026-11-30 選題台 R1。依 Charlie 11/22 七站雙席查核後自動上線授權代登。Claude Opus、Agy Argon Low 完稿查核，FIA 最終分類與 F1 官網逐年賽果覆核。證據在 CoWork/Charlie/2026-11-30/topic-desk/racing。｜2026-12-29 重簽：Charlie「賽車站照審稿改」（年末補鏈與標題；Codex 提案、Claude 審稿改寫）。補一段站內連結到生涯勝場榜，原段落未動；沒有新增事實主張，未另送查核。"
+      "approved_at": "2026-12-29T17:26:49+08:00",
+      "note": "2026-11-30 選題台 R1。依 Charlie 11/22 七站雙席查核後自動上線授權代登。Claude Opus、Agy Argon Low 完稿查核，FIA 最終分類與 F1 官網逐年賽果覆核。證據在 CoWork/Charlie/2026-11-30/topic-desk/racing。｜2026-12-29 重簽：Charlie「賽車站照審稿改」（年末補鏈與標題；Codex 提案、Claude 審稿改寫）。補一段站內連結到生涯勝場榜，原段落未動；沒有新增事實主張，未另送查核。同日 Codex 合併前審查指出導讀句「勝場與勝率排名」不準（目標頁只依勝場排名），已改為「生涯勝場排名與各自的勝率」。"
     },
     {
       "slug": "f1-first-pole-wait",
