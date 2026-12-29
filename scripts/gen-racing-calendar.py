@@ -186,7 +186,8 @@ def subscribe_html(season):
 
 
 def next_race(races, results_by_round, today):
-    """與 build_cards 同一條規則：第一個沒有正賽結果、且日期不早於今天的站。"""
+    """與 build_cards 同一條規則：第一個沒有正賽結果、且日期不早於今天的站。
+    race["date"] 是 UTC 日期，today 也必須是 UTC 日期（rc.utc_today()），不是主機本地日期。"""
     for race in races:
         if (not results_by_round.get(int(race["round"]))
                 and datetime.date.fromisoformat(race["date"]) >= today):
@@ -195,16 +196,17 @@ def next_race(races, results_by_round, today):
 
 
 # 倒數只能在瀏覽器算：本頁每週才重建一次，寫死在 HTML 裡的「還有 N 天」隔天就錯。
-# 沒有 JS 時只看得到伺服器端印好的台北時間，資訊不缺。比賽結束到下次重建之間不會停在
-# 「0 分」，改顯示本站已結束。
+# 沒有 JS 時只看得到伺服器端印好的台北時間，資訊不缺。
+# 場次長度是預估值（官方不公布結束時刻）：提早完賽或紅旗延賽都會和實況不同，所以文案只說
+# 「排定時段」，不宣稱比賽進行中或已結束。
 NEXT_JS = """(function(){var el=document.querySelector('[data-cal-next]');if(!el)return;
 var ss=JSON.parse(el.getAttribute('data-sessions')||'[]'),out=el.querySelector('.cd');if(!out)return;
 function f(ms){var m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;
 return(d?d+' 天 ':'')+(d||h?h+' 小時 ':'')+mm+' 分';}
 function tick(){var now=Date.now();for(var i=0;i<ss.length;i++){var st=Date.parse(ss[i].t),en=st+ss[i].m*60000;
 if(now<st){out.textContent=ss[i].n+'還有 '+f(st-now);return;}
-if(now<en){out.textContent=ss[i].n+'進行中';return;}}
-out.textContent='本站已結束，賽果於下次自動更新時補上';}
+if(now<en){out.textContent=ss[i].n+'排定時段內';return;}}
+out.textContent='本站排定時段已過，賽果於下次自動更新時補上';}
 tick();setInterval(tick,30000);})();"""
 
 
@@ -227,6 +229,36 @@ def next_race_html(race):
             f'<a class="cal-jump" href="#round-{rnd}">查看本站各場次 ↓</a>'
             '</div>'
             f'<script>{NEXT_JS}</script>')
+
+
+def scheduled_events(races, results_by_round, today, limit=5):
+    """結構化資料的 SportsEvent：沒有正賽結果、且日期不早於今天的站，最多 limit 站。
+
+    只看「沒有成績」不夠：成績快照缺一站時，那一站會被標成 EventScheduled 送給搜尋引擎，
+    還會把名額佔掉、擠掉後面真正還沒跑的站。
+    """
+    events = []
+    for race in races:
+        if len(events) >= limit:
+            break
+        if results_by_round.get(int(race["round"])):
+            continue
+        if datetime.date.fromisoformat(race["date"]) < today:
+            continue
+        dt = rc.to_taipei(race["date"], race.get("time"))
+        loc = race["Circuit"]["Location"]
+        events.append({
+            "@type": "SportsEvent", "name": f'F1 {rc.race_zh(race["raceName"], race["season"])}',
+            "startDate": dt.isoformat() if dt else race["date"],
+            "eventStatus": "https://schema.org/EventScheduled",
+            "location": {"@type": "Place",
+                         "name": rc.circuit_zh(race["Circuit"]["circuitId"], race["Circuit"]["circuitName"]),
+                         "address": {"@type": "PostalAddress",
+                                     "addressLocality": loc.get("locality", ""),
+                                     "addressCountry": loc.get("country", "")}},
+            "sport": "Motorsport",
+        })
+    return events
 
 
 def session_line(race):
@@ -328,7 +360,8 @@ def page_faq(season, n_races, n_sprints):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", type=int, default=rc.SEASON)
-    ap.add_argument("--today", default=datetime.date.today().isoformat())
+    ap.add_argument("--today", default=rc.utc_today().isoformat(),
+                    help="UTC 日期（賽曆快照的 date 是 UTC 日期）；預設現在的 UTC 日期")
     args = ap.parse_args()
     season = args.season
     today = datetime.date.fromisoformat(args.today)
@@ -358,22 +391,7 @@ def main():
             "name": f"F1 {season} 賽曆（台北時間）", "inLanguage": "zh-Hant",
             "isPartOf": {"@id": f"{rc.BASE}/#website"}}
     # 賽站 SportsEvent（下一站起的未完賽站，最多 5 站——結構化資料給搜尋引擎的賽程訊號）
-    events = []
-    for race in races:
-        if not results_by_round.get(int(race["round"])) and len(events) < 5:
-            dt = rc.to_taipei(race["date"], race.get("time"))
-            loc = race["Circuit"]["Location"]
-            events.append({
-                "@type": "SportsEvent", "name": f'F1 {rc.race_zh(race["raceName"], race["season"])}',
-                "startDate": dt.isoformat() if dt else race["date"],
-                "eventStatus": "https://schema.org/EventScheduled",
-                "location": {"@type": "Place",
-                             "name": rc.circuit_zh(race["Circuit"]["circuitId"], race["Circuit"]["circuitName"]),
-                             "address": {"@type": "PostalAddress",
-                                         "addressLocality": loc.get("locality", ""),
-                                         "addressCountry": loc.get("country", "")}},
-                "sport": "Motorsport",
-            })
+    events = scheduled_events(races, results_by_round, today)
     jsonld = rc.graph_ld([rc.org_node(), rc.website_node(), coll,
                           rc.breadcrumb_node([("首頁", f"{rc.BASE}/"), ("賽曆", canonical)]),
                           rc.faq_node(faq, canonical)] + events)

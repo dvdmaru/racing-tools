@@ -534,7 +534,7 @@ def _next_race_chip(season=rc.SEASON, today=None):
     results = {r for r, race, _ in rc.load_results(season) if race}
     if not sch:
         return ""
-    today = today or datetime.date.today()
+    today = today or rc.utc_today()   # 賽曆的 date 是 UTC 日期，不能拿主機本地日期比
     for race in sch["races"]:
         rnd = int(race["round"])
         d = datetime.date.fromisoformat(race["date"])

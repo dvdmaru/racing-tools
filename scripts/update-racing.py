@@ -26,6 +26,7 @@ CI 走 repo secrets）。未設 token 且未加 --deploy 時只重建不部署�
 import argparse
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -61,7 +62,54 @@ def _path_to_url(path):
     return None
 
 
-def _indexnow_changed_urls(from_commit=False):
+REV_MARKER = "deploy-rev.txt"   # 部署時寫進 public-racing/，內容＝這次上線的 commit；不進版控
+
+
+def _head_rev():
+    r = subprocess.run(["git", "rev-parse", "--verify", "--quiet", "HEAD"],
+                       cwd=str(ROOT), capture_output=True, text=True)
+    rev = r.stdout.strip()
+    return rev if r.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", rev) else None
+
+
+def _live_deployed_rev():
+    """正式站目前上線的是哪個 commit（讀上一次部署留下的 deploy-rev.txt）。讀不到回 None。
+
+    必須在這次 wrangler deploy **之前**讀：部署完讀到的就是自己了。
+    """
+    try:
+        req = urllib.request.Request(f"{BASE_URL}/{REV_MARKER}", headers={
+            "User-Agent": "Mozilla/5.0 (compatible; racing-tools-deploy-probe/1.0)"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            rev = r.read(200).decode("ascii", "replace").strip()
+    except Exception:
+        return None
+    return rev if re.fullmatch(r"[0-9a-f]{40}", rev) else None
+
+
+def _write_rev_marker():
+    """把 HEAD 寫進 public-racing/deploy-rev.txt，回傳檔案路徑（寫不了回 None）。"""
+    rev = _head_rev()
+    if not rev:
+        return None
+    path = ROOT / "public-racing" / REV_MARKER
+    path.write_text(rev + "\n", encoding="ascii")
+    return path
+
+
+def _have_commit(rev):
+    """本機有沒有這個 commit；沒有就向 origin 單獨抓（淺層 clone 也抓得到，diff 只需要兩棵樹）。"""
+    def has():
+        return subprocess.run(["git", "cat-file", "-e", f"{rev}^{{commit}}"],
+                              cwd=str(ROOT), capture_output=True).returncode == 0
+    if has():
+        return True
+    subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", rev],
+                   cwd=str(ROOT), capture_output=True, text=True)
+    return has()
+
+
+def _indexnow_changed_urls(from_commit=False, base_rev=None):
     """本次部署實際變動的頁面 URL（IndexNow 只推變動）。**兩個來源，缺一不可。**
 
     來源 A：工作樹髒檔。public-racing/ 產物有 commit、CI checkout 乾淨 →
@@ -82,6 +130,12 @@ def _indexnow_changed_urls(from_commit=False):
       拿不到父 commit → workflow 必須設 `fetch-depth: 2`。拿不到時**明講並跳過**，
       不要靜默當成「沒有變動」（那正是本來那個洞的形狀）。
 
+    來源 B 的比較基準（2026-12-29 補，Codex 程式審查）：原本固定拿 HEAD^ 比，等於假設
+      「每合一個 PR 就部署一次」。實際上常常連合兩個 PR 才手動部署一次（12/28 的 #177、#178）：
+      那次只推了 #178 帶進來的 7 個網址，#177 改的衝刺賽解說與連動頁一條都沒推。
+      現在優先用 `base_rev`＝正式站上一次部署的 commit（見 _live_deployed_rev），拿不到、
+      或等於 HEAD、或抓不到那個 commit 時才退回 HEAD^，並明講用的是哪一個。
+
     new_urls＝這次才新增的頁（部署前 404，是「真 live」的 poll 訊號；既有頁永遠 200
     不能當訊號）：來源 A 取 untracked，來源 B 取 diff-filter=A。
     """
@@ -101,15 +155,26 @@ def _indexnow_changed_urls(from_commit=False):
 
     # 來源 B：本次 commit 帶進來的產物變更
     if from_commit:
-        parent = subprocess.run(["git", "rev-parse", "--verify", "--quiet", "HEAD^"],
-                                cwd=str(ROOT), capture_output=True, text=True)
-        if parent.returncode != 0 or not parent.stdout.strip():
+        base = None
+        if base_rev and base_rev != _head_rev():
+            if _have_commit(base_rev):
+                base = base_rev
+                print(f"🧭 IndexNow：以正式站上一次部署的版本 {base_rev[:8]} 為基準", flush=True)
+            else:
+                print(f"⚠️  IndexNow：抓不到上一次部署的版本 {base_rev[:8]} → 退回只比 HEAD 的父 commit",
+                      flush=True)
+        if base is None:
+            parent = subprocess.run(["git", "rev-parse", "--verify", "--quiet", "HEAD^"],
+                                    cwd=str(ROOT), capture_output=True, text=True)
+            if parent.returncode == 0 and parent.stdout.strip():
+                base = "HEAD^"
+        if base is None:
             print("⚠️  IndexNow：拿不到 HEAD 的父 commit（淺層 clone？"
                   "workflow 需 fetch-depth: 2）→ 只用工作樹髒檔判斷變動", flush=True)
         else:
             def diff(*extra):
                 r = subprocess.run(["git", "diff", "--name-only", *extra,
-                                    "HEAD^", "HEAD", "--", "public-racing"],
+                                    base, "HEAD", "--", "public-racing"],
                                    cwd=str(ROOT), capture_output=True, text=True)
                 return r.stdout.splitlines() if r.returncode == 0 else []
 
@@ -181,10 +246,10 @@ def encyclopedia_step(full=False):
     print("✅ 百科段完成（變更頁已進 public-racing，隨部署由 IndexNow 自動推送）", flush=True)
 
 
-def indexnow_after_deploy(from_commit=False):
+def indexnow_after_deploy(from_commit=False, base_rev=None):
     """best-effort：任何失敗只警告、不擋 pipeline。帶瀏覽器樣 UA（runner 裸 UA 會被 CF 擋）。"""
     try:
-        urls, new = _indexnow_changed_urls(from_commit=from_commit)
+        urls, new = _indexnow_changed_urls(from_commit=from_commit, base_rev=base_rev)
         if not urls:
             print("\n⏭  IndexNow：本次 build 無頁面變動，不 ping", flush=True)
             return
@@ -283,9 +348,15 @@ def main():
         print(f"\n⛔ {len(FAILED)} 個前置步驟失敗（{'、'.join(FAILED)}）→ 禁止部署，正式站維持上一版", flush=True)
         sys.exit(1)
     if args.deploy or os.environ.get("CLOUDFLARE_API_TOKEN"):
-        rc_dep = run(["npx", "wrangler@4.108.0", "deploy", "-c", "wrangler-racing.jsonc"], "wrangler deploy")
+        live_rev = _live_deployed_rev()      # 一定要在部署前讀
+        marker = _write_rev_marker()         # 這次上線的 commit，給下一次部署當基準
+        try:
+            rc_dep = run(["npx", "wrangler@4.108.0", "deploy", "-c", "wrangler-racing.jsonc"], "wrangler deploy")
+        finally:
+            if marker and marker.exists():
+                marker.unlink()              # 不留在工作樹：它不進版控，也不該被當成髒檔
         if rc_dep == 0:
-            indexnow_after_deploy(from_commit=args.indexnow_from_commit)
+            indexnow_after_deploy(from_commit=args.indexnow_from_commit, base_rev=live_rev)
     else:
         print("\n⏭  未 --deploy 且無 CLOUDFLARE_API_TOKEN → 只重建未部署。")
 
