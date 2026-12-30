@@ -176,4 +176,6 @@ F1 官方站寫明，[中國站所有門票都要在賽前數週登記完整護�
 
 - [新加坡 F1 門票怎麼買？2027 看台怎麼選、進場閘門與交通整理](/articles/f1-singapore-grand-prix-ticket-travel-guide/)
 - [2027 日本 F1 鈴鹿賽車場攻略：票怎麼買、坐哪裡、從名古屋怎麼去](/articles/f1-japan-suzuka-ticket-travel-guide/)
+- [上海 F1 怎麼去？2027 年 F1 上海站台灣人買票、證件、交通指南](/articles/f1-china-shanghai-ticket-travel-guide/)
+- [F1 摩納哥站怎麼看？2027 首辦衝刺賽，賽道 19 彎、票價與交通指南](/articles/f1-monaco-grand-prix-circuit-ticket-guide/)
 - [2027 F1 賽程表：24 站正賽台北時間，哪 7 場要熬到週一？](/articles/f1-2027-calendar-taipei/)

@@ -1535,7 +1535,7 @@
     {
       "slug": "f1-tickets-how-to-buy",
       "approved_at": "2026-12-28T14:48:39+08:00",
-      "article_sha256": "cfab7ea70c6f95db029e5478a4ffaf4c282d98fcfb9692693538e9faa6674a9e",
+      "article_sha256": "db7a826296136f914c0ed3050c6385ad3d0a40b05e38f7bcf0a0c2bc154a0022",
       "facts_sha256": null,
       "check_report_sha256": "f9955806407836a9f9de4f70fdb609b92b903f6cc4061357369cc44b0c4132ba",
       "approved_by": "charlie",
@@ -1594,6 +1594,24 @@
       "check_report_sha256": "b335efa1ad2e8dec980787703f390c68774bfcaa55afdd3fbf8707a433e622ca",
       "approved_by": "charlie",
       "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-29；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
+    },
+    {
+      "slug": "f1-china-shanghai-ticket-travel-guide",
+      "approved_at": "2026-12-30T10:37:13+08:00",
+      "article_sha256": "7699871ac48818180fc703aea69bf4de53aa1870b15665491de719a2ee5d7914",
+      "facts_sha256": null,
+      "check_report_sha256": "bc65f27f7e0935073678373760ac80592ae500d643e5d38a6504e24535435391",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-30；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
+    },
+    {
+      "slug": "f1-monaco-grand-prix-circuit-ticket-guide",
+      "approved_at": "2026-12-30T10:37:13+08:00",
+      "article_sha256": "aa3513ab0e2343754344ec9f3d045d1d7c8d703cabe01a4f58c72027c33245c5",
+      "facts_sha256": null,
+      "check_report_sha256": "ed85ab1524e5912a6f1e5b99359507820ac7720ee6325b746f940f3008794e4b",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-30；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
     }
   ]
 }
