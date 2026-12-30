@@ -6,6 +6,20 @@
   <description>一級方程式積分榜、台北時間賽曆、各站賽果，與規則解析、譯名對照等長青專題。繁體中文。</description>
   <language>zh-Hant</language>
   <item>
+    <title>F1 摩納哥站怎麼看？2027 首辦衝刺賽，賽道 19 彎、票價與交通指南</title>
+    <link>https://racing.twtools.cc/articles/f1-monaco-grand-prix-circuit-ticket-guide/</link>
+    <guid>https://racing.twtools.cc/articles/f1-monaco-grand-prix-circuit-ticket-guide/</guid>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+    <description>一圈 3.337 公里、正賽 78 圈的街道賽。2027 年排在 6 月第一個週末，主辦方已公布票價</description>
+  </item>
+  <item>
+    <title>上海 F1 怎麼去？2027 年 F1 上海站台灣人買票、證件、交通指南</title>
+    <link>https://racing.twtools.cc/articles/f1-china-shanghai-ticket-travel-guide/</link>
+    <guid>https://racing.twtools.cc/articles/f1-china-shanghai-ticket-travel-guide/</guid>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 +0800</pubDate>
+    <description>2027 年 4 月 16 日至 18 日的中國大獎賽還沒開賣。購票要登記的資料、台灣居民的證件、地鐵怎麼到賽車場</description>
+  </item>
+  <item>
     <title>新加坡 F1 門票怎麼買？2027 看台怎麼選、進場閘門與交通整理</title>
     <link>https://racing.twtools.cc/articles/f1-singapore-grand-prix-ticket-travel-guide/</link>
     <guid>https://racing.twtools.cc/articles/f1-singapore-grand-prix-ticket-travel-guide/</guid>
@@ -130,20 +144,6 @@
     <guid>https://racing.twtools.cc/articles/f1-first-pole-wait/</guid>
     <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
     <description>從 1950 年逐站重算，分開看正賽起跑、排位出賽，以及衝刺週末的桿位歸屬。</description>
-  </item>
-  <item>
-    <title>F1 單季勝場榜：安東內利卡達第 10 勝排第幾？</title>
-    <link>https://racing.twtools.cc/articles/f1-single-season-wins/</link>
-    <guid>https://racing.twtools.cc/articles/f1-single-season-wins/</guid>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 +0800</pubDate>
-    <description>從 1950 年逐站重算，比較五位車手的分站勝率、車隊勝場占比與年度冠軍。</description>
-  </item>
-  <item>
-    <title>F1 前五名最接近的完賽排行：拉斯維加斯 2.927 秒排第幾？</title>
-    <link>https://racing.twtools.cc/articles/f1-closest-race-finishes/</link>
-    <guid>https://racing.twtools.cc/articles/f1-closest-race-finishes/</guid>
-    <pubDate>Wed, 25 Nov 2026 00:00:00 +0800</pubDate>
-    <description>從 1950 年起回算世界錦標賽正賽，比較亞軍、季軍與第 5 名落後冠軍的秒數。</description>
   </item>
 </channel>
 </rss>
