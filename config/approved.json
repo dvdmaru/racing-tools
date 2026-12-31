@@ -1612,6 +1612,15 @@
       "check_report_sha256": "ed85ab1524e5912a6f1e5b99359507820ac7720ee6325b746f940f3008794e4b",
       "approved_by": "charlie",
       "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-30；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
+    },
+    {
+      "slug": "f1-movie-fact-check",
+      "approved_at": "2026-12-31T10:25:50+08:00",
+      "article_sha256": "51eea48686262ee62a1c0bee5979755d3cf324285b16f295109d048238b5167d",
+      "facts_sha256": null,
+      "check_report_sha256": "454fc7cab72692dd4026cc5bca2336ac4f419641839c763d7e0bd744dcce0a04",
+      "approved_by": "charlie",
+      "note": "2026-12-28 Charlie「racing #171 全部放行並分批上線，每天 2 篇」。產稿 Claude Sonnet，事實查核 Codex 兩輪（查核桌 2026-12-28-racing-edge-batch1）。上線日 2026-12-31；站內延伸閱讀的連結隨後續批次上線補齊時會重簽。"
     }
   ]
 }

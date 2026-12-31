@@ -6,6 +6,13 @@
   <description>一級方程式積分榜、台北時間賽曆、各站賽果，與規則解析、譯名對照等長青專題。繁體中文。</description>
   <language>zh-Hant</language>
   <item>
+    <title>F1 電影演的是真的嗎？哪些是實拍、哪些橋段會被規則擋下，台灣去哪裡看</title>
+    <link>https://racing.twtools.cc/articles/f1-movie-fact-check/</link>
+    <guid>https://racing.twtools.cc/articles/f1-movie-fact-check/</guid>
+    <pubDate>Thu, 31 Dec 2026 00:00:00 +0800</pubDate>
+    <description>在真實大獎賽週末實拍，比賽纏鬥靠後製。五十多歲回歸、故意引出安全車，拿去對規則會怎麼樣</description>
+  </item>
+  <item>
     <title>F1 摩納哥站怎麼看？2027 首辦衝刺賽，賽道 19 彎、票價與交通指南</title>
     <link>https://racing.twtools.cc/articles/f1-monaco-grand-prix-circuit-ticket-guide/</link>
     <guid>https://racing.twtools.cc/articles/f1-monaco-grand-prix-circuit-ticket-guide/</guid>
@@ -137,13 +144,6 @@
     <guid>https://racing.twtools.cc/articles/f1-career-wins/</guid>
     <pubDate>Tue, 08 Dec 2026 00:00:00 +0800</pubDate>
     <description>漢米爾頓 106 勝、舒馬克 91 勝，對照每位車手實際起跑的場數。</description>
-  </item>
-  <item>
-    <title>F1 首座桿位要等幾場？哈賈爾第 43 次起跑，歷史最早與最晚對照</title>
-    <link>https://racing.twtools.cc/articles/f1-first-pole-wait/</link>
-    <guid>https://racing.twtools.cc/articles/f1-first-pole-wait/</guid>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
-    <description>從 1950 年逐站重算，分開看正賽起跑、排位出賽，以及衝刺週末的桿位歸屬。</description>
   </item>
 </channel>
 </rss>
